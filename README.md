@@ -16,7 +16,7 @@ Personal and demonstration modes have separate libraries, preferences, feedback,
 ## Your reading space
 
 - **Home** keeps continued reading, a direct selection of personalized book covers, saved books, and recent additions together.
-- **Find a book** contains descriptive requests, structured filters, explained recommendations, Fate, saved moods, and illustrated thematic reading paths. Featured paths appear first, with the remaining eligible paths under **More reading paths**. The Hopeful example runs a recognized mood search; **A shorter read** applies a supported length limit of 350 pages. Missing length information does not satisfy that limit.
+- **Find a book** contains descriptive requests, structured filters, explained recommendations, Fate, saved moods, and illustrated thematic reading paths. The ivy and softer-reading banners remain visible, with an explicit empty state when no eligible supported books can be shown. Other available paths remain under **More reading paths**. The Hopeful example runs a recognized mood search; **A shorter read** applies a supported length limit of 350 pages. Missing length information does not satisfy that limit.
 - **Library** offers a visual bookshelf and list view. Filter reading status separately from **Ready to read**, which means a PDF or EPUB is available in this browser.
 - **Notes** gathers highlights, bookmarks, and reading notes with links back to their locations.
 - **Settings** contains preferences, library management, backups, metadata controls, and connection setup.
