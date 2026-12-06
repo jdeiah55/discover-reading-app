@@ -9,6 +9,9 @@ body.reading-app {background-image:radial-gradient(ellipse at 75% 5%,#3a65432b,t
 .reading-app .room-shelf-bay>.room-spine {width:var(--unit-width,44px);min-width:0;max-width:none;}
 .reading-app .room-spine {touch-action:none;}
 .reading-app .room-spine.front {height:166px;}
+.reading-app .room-shelf-bay .room-spine.front {padding:0;overflow:hidden;box-sizing:border-box;min-height:0;}
+.reading-app .room-shelf-bay .room-spine.front>.room-cover {width:100%;min-width:0;max-width:100%;height:100%;min-height:0;max-height:100%;box-sizing:border-box;margin:0;overflow:hidden;}
+.reading-app .room-shelf-bay .room-spine.front>.room-cover img {width:100%;height:100%;object-fit:contain;object-position:center bottom;}
 .reading-app .room-spine.stack {width:142px;min-width:142px;height:38px;}
 .reading-app .room-book-stack {display:flex;flex-direction:column-reverse;gap:0;width:142px;}
 .reading-app .room-book-stack>.room-spine {position:relative;bottom:auto;left:auto!important;}
@@ -31,3 +34,13 @@ body.reading-app {background-image:radial-gradient(ellipse at 75% 5%,#3a65432b,t
 .reading-app .room-bookcase[data-finish=walnut] .room-shelf-row {border-image:repeating-linear-gradient(1deg,#352215 0px,#805936 2px,#4f3422 4px,#382213 7px) 16;}
 
 .reading-app .room-ornament-sprite[data-kind=rose],.reading-app .room-ornament-sprite[data-kind=mirror],.reading-app .room-ornament-sprite[data-kind=candle],.reading-app .room-ornament-sprite[data-kind=clock]{height:150px;transform:none;}
+
+/* Align the visible solid bases, rather than the transparent sprite rectangles.
+   Source alpha measurements: original atlas has 48–51 empty bottom rows /724;
+   literary atlas has 7–13. Clip only that transparent/shadow margin at the floor. */
+.reading-app .room-shelf-bay .room-ornament {--art-floor-gap:10px;}
+.reading-app .room-shelf-bay .room-ornament-sprite {position:absolute;left:0;bottom:calc(-1 * var(--art-floor-gap));height:150px;transform:none;}
+.reading-app .room-shelf-bay .room-ornament:has([data-kind=bookend]) {--art-floor-gap:10.6px;}
+.reading-app .room-shelf-bay .room-ornament:has([data-kind=hourglass]) {--art-floor-gap:10.4px;}
+.reading-app .room-shelf-bay .room-ornament:has([data-kind=rose]),.reading-app .room-shelf-bay .room-ornament:has([data-kind=candle]) {--art-floor-gap:1.5px;}
+.reading-app .room-shelf-bay .room-ornament:has([data-kind=mirror]),.reading-app .room-shelf-bay .room-ornament:has([data-kind=clock]) {--art-floor-gap:2.8px;}
