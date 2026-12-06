@@ -38,5 +38,19 @@
       "Visible error when reader module is blocked"
     ],
     "scope": "PDF twelve-scenario checks rerun after compatibility and import changes; EPUB-specific checks separate from broader Discover regression"
+  },
+  "coverChecks": {
+    "date": "2026-12-06",
+    "status": "passed locally",
+    "checks": [
+      "Designated EPUB cover selected instead of an unrelated illustration, verified from thumbnail pixels",
+      "PDF first page rendered as preview",
+      "No embedded cover uses designed fallback",
+      "Another PDF page can be selected; invalid numbers rejected",
+      "Custom image and designed fallback persist after reload",
+      "Existing-entry cover extraction preserves last page and notes",
+      "Mobile change-cover dialog fits viewport"
+    ],
+    "scope": "Synthetic fixtures; PDF twelve-scenario and EPUB ten-scenario reader checks also passed locally. Covers are not independently verified publisher artwork."
   }
 }

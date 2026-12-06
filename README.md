@@ -19,6 +19,8 @@ Personal and demonstration modes have separate libraries, preferences, feedback,
 
 Import multiple PDF and EPUB files together using the file chooser or drag-and-drop. Startup, storage and per-file import failures are displayed instead of leaving an inactive upload area. Imports show progress, detect duplicate file contents, and continue past unsupported files.
 
+EPUB covers are extracted from their designated embedded cover image. PDF jackets initially show a rendered first-page preview. Use **Change cover** to select another PDF page, upload a JPEG/PNG/WebP image, restore an embedded cover, or keep the designed Discover jacket. Existing reader entries receive missing covers in the background, while manual choices are retained. Cover thumbnails stay in browser storage with the imported file. An embedded cover or page preview is not independent verification of an edition's artwork.
+
 Both formats support light, sepia and dark appearance, bookmarks, passage highlights, notes, editable title/author information, and saved reading positions. PDFs support scrolling and animated page turning. EPUBs support scrolling within sections and reflowable paginated reading with adjustable text size. EPUB position is saved using a content location rather than a fixed page number. Notes can be exported and restored for the exact same file, and original files can be downloaded unchanged.
 
 Book bytes and reading annotations stay locally in IndexedDB, independently of the recommendation library. They are not sent to the metadata service or committed to this repository. The preview does not yet attach files to recommendation cards or analyze book contents with AI. Personal and demo reading shelves are separate.
