@@ -52,5 +52,20 @@
       "Mobile change-cover dialog fits viewport"
     ],
     "scope": "Synthetic fixtures; PDF twelve-scenario and EPUB ten-scenario reader checks also passed locally. Covers are not independently verified publisher artwork."
+  },
+  "integrationChecks": {
+    "date": "2026-12-06",
+    "status": "passed locally",
+    "checks": [
+      "Attach PDF from existing Discover detail without adding duplicate title",
+      "Read/Continue links and extracted cover on library card",
+      "Open attached file directly and resume saved position",
+      "Confirm imported EPUB identity and add one library entry while preserving others",
+      "Remove Discover entry without deleting reader file or silently re-adding the title",
+      "Notes and progress remain after switching between reader and Discover",
+      "Demo attachments isolated from personal mode",
+      "390px main page has no horizontal overflow"
+    ],
+    "scope": "Synthetic files and library, metadata automation disabled during this browser check; no live provider requests. Existing 36 focused matching/metadata/import Node tests also passed."
   }
 }
