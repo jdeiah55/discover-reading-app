@@ -39,4 +39,10 @@
   close.textContent = '×'; close.setAttribute('aria-label', 'Close reading notes');
   close.onclick = () => document.getElementById('show-notes').click();
   heading.append(close);
+  const fullscreen=document.createElement('button');fullscreen.id='reader-fullscreen';fullscreen.type='button';fullscreen.textContent='Full screen';
+  document.querySelector('.reader-header-actions').prepend(fullscreen);
+  const syncFullscreen=()=>{const active=Boolean(document.fullscreenElement)||document.body.classList.contains('reader-focus');fullscreen.setAttribute('aria-pressed',String(active));fullscreen.textContent=active?'Exit full screen':'Full screen';};
+  fullscreen.onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();document.body.classList.remove('reader-focus');}else if(document.body.classList.contains('reader-focus'))document.body.classList.remove('reader-focus');else{document.body.classList.add('reader-focus');try{await document.documentElement.requestFullscreen();}catch{/* Focus layout also works where browser full screen is unavailable. */}}syncFullscreen();};
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('reader-focus');syncFullscreen();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement){document.body.classList.remove('reader-focus');syncFullscreen();}});syncFullscreen();
 })();

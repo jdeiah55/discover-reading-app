@@ -1,4 +1,13 @@
 /* Reading chrome only: uploaded book text and artwork remain unchanged. */
+body[data-theme=dark] {--paper:#000;--ink:#eee;}
+body[data-theme=dark] #reader-view #reading-stage,body[data-theme=dark] .pdf-page {background:#000;}
+body[data-theme=dark] .pdf-page canvas {filter:invert(1) hue-rotate(180deg);}
+.reader-focus #reader-view .reader-footnote {display:none;}
+.reader-focus #reader-view #reading-stage {height:calc(100dvh - 170px);}
+.page-drag-edge {position:absolute;top:0;bottom:0;width:28px;z-index:12;touch-action:none;user-select:none;cursor:grab;background:transparent;}
+.page-drag-edge.left {left:0;}.page-drag-edge.right {right:0;}
+.page-drag-edge:active {cursor:grabbing;}
+@media(max-width:800px){#reader-view .reader-header-actions {gap:4px;}#reader-view .reader-header-actions>button {font-size:15px;padding-inline:7px;}.reader-focus #reader-view #reading-stage {height:calc(100dvh - 280px);min-height:250px;}}
 body:has(#reader-view:not([hidden])) { --reader-border:#bda05c; }
 #reader-view .reader-heading { position:relative; min-height:70px; padding:5px 34px 10px; margin-bottom:18px; }
 .reader-library-link span { width:76px; height:56px; padding:8px 18px 0 6px; font-size:35px; text-align:center; background:url('room-botanical-sidebar.png') left top / 57px auto no-repeat; }
