@@ -3,8 +3,10 @@
   "checks": [
     "Dark reading surface and PDF white paper render as black",
     "Full-screen/focus entry and exit works",
+    "Desktop Book mode remains single-page with at least 2× raster resolution",
     "Mouse page edge follows a held drag, then completes a turn on release",
-    "Native Chromium touch edge drag holds and turns without automatic premature completion"
+    "Native Chromium touch edge drag holds and turns without automatic premature completion",
+    "Left-edge drag returns exactly one page"
   ],
   "errors": [],
   "scope": "Synthetic selectable PDF; physical mobile device gesture feel still requires user review."

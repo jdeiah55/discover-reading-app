@@ -52,3 +52,9 @@ body:has(#reader-view:not([hidden])) { --reader-border:#bda05c; }
  #reader-view .reader-segments button { font-size:18px; padding:8px 12px; }
  #reader-view .reader-footnote { font-size:11px; }
 }
+
+/* Keep the interaction surface on the actual single paper page. */
+.book-pages.stf__parent {flex:none;max-width:100%;}
+.page-drag-edge {width:40px;}
+.page-drag-edge:hover {background:linear-gradient(90deg,transparent,#bd9a4312);}
+.page-drag-edge.left:hover {background:linear-gradient(90deg,#bd9a4312,transparent);}
