@@ -2,9 +2,9 @@
   "passed": true,
   "checks": [
     "Dark reading surface and PDF white paper render as black",
-    "Full-screen/focus entry and exit works",
+    "Full-screen fills viewport, hides controls, tap reveals controls and exit works",
     "Desktop Book mode remains single-page with at least 2× raster resolution",
-    "Mouse page edge follows a held drag, then completes a turn on release",
+    "Mouse held curl has copied verso pixels and completes one page on release",
     "Native Chromium touch edge drag holds and turns without automatic premature completion",
     "Left-edge drag returns exactly one page"
   ],

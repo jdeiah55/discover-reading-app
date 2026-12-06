@@ -58,3 +58,29 @@ body:has(#reader-view:not([hidden])) { --reader-border:#bda05c; }
 .page-drag-edge {width:40px;}
 .page-drag-edge:hover {background:linear-gradient(90deg,transparent,#bd9a4312);}
 .page-drag-edge.left:hover {background:linear-gradient(90deg,#bd9a4312,transparent);}
+
+/* A translucent verso and visible paper edge, including on black paper. */
+.book-pages .pdf-page {outline:1px solid #7773;box-shadow:1px 0 0 #b7b1a544,4px 2px 12px #0005;}
+.book-pages .page-reverse {background:#f3eedf;}
+.book-pages .page-reverse canvas {opacity:.085;transform:scaleX(-1);}
+.book-pages .page-reverse :is(.textLayer,.annotation-layer) {visibility:hidden;}
+.book-pages .page-reverse::after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0003,transparent 25%,#fff2 75%,#0002);}
+body[data-theme=dark] .book-pages .pdf-page {outline-color:#92929255;box-shadow:1px 0 0 #bababa66,4px 0 15px #ffffff12;}
+body[data-theme=dark] .book-pages .page-reverse {background:#151515;}
+body[data-theme=dark] .book-pages .page-reverse canvas {opacity:.12;}
+body[data-theme=dark] .book-pages .page-reverse::after {background:linear-gradient(90deg,#ffffff22,#ffffff04 30%,#ffffff12 75%,#0009);}
+/* Full-screen controls overlay the page rather than taking its space. */
+body.reader-focus {overflow:hidden;}
+body.reader-focus main {max-width:none;padding:0;}
+body.reader-focus #reader-view {position:fixed;inset:0;z-index:50;background:var(--paper);padding:0;}
+body.reader-focus #reader-view .reading-layout {position:absolute;inset:0;margin:0;display:block;}
+body.reader-focus #reader-view #reading-stage {width:100vw;height:100dvh;min-height:0;max-height:none;padding:0;border:0;border-radius:0;box-shadow:none;}
+body.reader-focus #reader-view :is(.reader-heading,.page-navigation) {position:absolute;left:0;right:0;z-index:40;margin:0;background:#071a10f2;visibility:hidden;pointer-events:none;}
+body.reader-focus #reader-view .reader-heading {top:0;}
+body.reader-focus #reader-view .page-navigation {bottom:0;max-height:42dvh;overflow:auto;}
+body.reader-focus #reader-view :is(.reader-status,.reader-footnote) {display:none;}
+body.reader-focus.reader-controls-visible #reader-view :is(.reader-heading,.page-navigation) {visibility:visible;pointer-events:auto;}
+body.reader-focus #reader-view #notes-panel {position:absolute;right:0;top:90px;bottom:100px;width:min(370px,90vw);height:auto;max-height:none;z-index:45;}
+body.reader-focus #selection-tools {position:fixed;top:20%;z-index:60;}
+
+body.reader-focus #reader-view #reading-stage:has(.book-pages) {display:flex;align-items:center;justify-content:center;overflow:hidden;}
