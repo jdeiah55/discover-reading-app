@@ -46,6 +46,9 @@ def versioned(match):
     digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
     return match.group(1) + name + '?v=' + digest + match.group(3)
 html = re.sub(r'((?:src|href)=")([^"?]+\.(?:js|css))(\")', versioned, html)
+reader = target / 'reader.html'
+if reader.exists():
+    reader.write_text(re.sub(r'((?:src|href)=")([^"?]+\.(?:js|css))(\")', versioned, reader.read_text(encoding='utf-8')), encoding='utf-8')
 html = html.replace('<html lang="en">','<html lang="en" data-release="20261101-modes">')
 page.write_text(html, encoding='utf-8')
 (target / '.nojekyll').touch()

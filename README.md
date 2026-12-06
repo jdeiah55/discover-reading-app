@@ -13,6 +13,18 @@ Discover helps readers choose what to read next from their own book collection. 
 
 Personal and demonstration modes have separate libraries, preferences, feedback, saved books and enrichment progress. Switching modes does not replace the other collection. These spaces are local to each browser; they are not accounts synchronized between devices.
 
+## The Reading Room
+
+[Open the PDF reader preview](https://jdeiah55.github.io/discover-reading-room/reader.html)
+
+Import multiple PDFs and read them with light, sepia or dark appearance, scrolling or animated page turning. The reader retains your last page, bookmarks, passage highlights and page or passage notes. Notes can be exported and restored for the same PDF, and the original PDF can be downloaded unchanged. Titles and authors can be corrected when embedded PDF information is missing or inaccurate.
+
+PDF bytes and reading annotations are stored locally in IndexedDB, independently of the recommendation library. They are not sent to the metadata service or committed to this repository. The preview does not yet attach PDFs to recommendation cards or analyze book contents with AI. Personal and demo reading shelves are separate.
+
+Each PDF is limited to 50 MB. Duplicate detection uses the file's SHA-256 digest. Corrupt and password-protected files are reported individually; other imports can continue. Browser storage capacity varies, and clearing browser data can remove PDFs and annotations. Keep original files and export notes. Scanned pages may have no selectable text; page notes and bookmarks remain available. Dark appearance applies a visual filter to PDF pages, which can affect illustrations. Page-turn animation uses buttons to preserve passage selection, and reduced-motion settings shorten the transition. Notes are stored separately rather than embedded into the downloaded original PDF.
+
+Rendering uses [Mozilla PDF.js](https://mozilla.github.io/pdf.js/) 6.5.438 (Apache-2.0); page turning uses [StPageFlip](https://github.com/Nodlik/StPageFlip) 2.0.7 (MIT). Vendored licenses are included under `docs/vendor/`. The reader is an initial functional prototype; complex layouts, very large collections, and broad browser compatibility need further evaluation.
+
 ## How to use Discover
 
 1. **Choose your starting point.** Open personal mode to bring your own collection, or demonstration mode to explore the supplied sample.
@@ -118,7 +130,7 @@ Library data and preferences stay in each visitor's browser. No keys, private CS
 
 The site is publicly accessible. Search indexing is discouraged but that is not access control. Anonymous enrichment shares limited quota. Free hosting can sleep; transient server jobs, cache and gateway counters can reset on restart. Applied browser data is retained, but an interrupted queue may require explicit Resume and in-flight work can repeat. Provider-side free-only configuration is required; gateway throttling is not a billing guarantee. Core discovery does not require an awake backend.
 
-Book records retain source references. Visual jackets are AI-generated concept artwork, not official publisher covers. No full book PDFs or reading engine are included. The report and presentation are submitted separately.
+Book records retain source references. Visual jackets are AI-generated concept artwork, not official publisher covers. No user book PDFs are included. The optional reader engine and its licenses are under `docs/vendor/`. The midterm report and presentation are submitted separately.
 
 ## Next steps
 

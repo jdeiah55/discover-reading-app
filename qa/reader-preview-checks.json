@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-06",
+  "scope": "Isolated Chrome browser, synthetic six-page PDFs; real reader storage was not touched. This is a result summary, not an executable browser harness.",
+  "passed": true,
+  "checks": [
+    "Two PDFs import in one selection; corrupt third file reported without discarding valid books",
+    "Reimporting identical bytes does not duplicate the shelf entry",
+    "Selectable text supports passage highlighting",
+    "Highlights remain after zoom and reader-mode changes",
+    "Dark appearance applies",
+    "Page notes and bookmarks save",
+    "Animated page-turn navigation and passage highlighting coexist",
+    "Notes backup restores additively without duplicating existing notes",
+    "Notes backup for another PDF is rejected",
+    "Saved reading page and annotations survive reload",
+    "390px mobile viewport has no horizontal page overflow and reader height remains contained",
+    "Personal and demo reader shelves are isolated"
+  ],
+  "javascriptErrors": [],
+  "limitations": [
+    "Synthetic PDFs do not establish compatibility with every real-world PDF",
+    "No full-book AI classification or connection to recommendation records in this preview",
+    "No cross-device synchronization or guaranteed permanent browser storage",
+    "Not a complete Discover regression run"
+  ]
+}
