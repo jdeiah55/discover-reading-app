@@ -40,9 +40,9 @@ function excludedIds(profile){const ids=new Set([profile.current,...profile.fini
 function feedbackBlockedWorks(){return new Set(root.ReaderFeedback?books.filter(b=>(!root.PersonalLibrary||root.PersonalLibrary.contains(b.id))&&!root.ReaderFeedback.eligible(b.id)).map(b=>b.workKey):[]);}
 function personalScore(b,profile){return ([b.author,...b.additionalAuthors].some(a=>profile.favoriteAuthors.includes(a))?40:0)+b.tropes.filter(t=>profile.favoriteTropes.includes(t)).length*20+b.atmospheres.filter(t=>profile.favoriteAtmospheres.includes(t)).length*10+(profile.favoriteGenres||[]).filter(g=>supports(b,'genre',g)).length*12+b.moods.filter(m=>(profile.favoriteMoods||[]).includes(m)).length*8;}
 function compareMatchRows(a,b,profile){const taste=row=>(row.affinity??=(root.DiscoverLearning?.affinity(row.book,profile)||{score:0,reasons:[]})).score;const quality=b=>['reviewed','primary-reviewed'].includes(b.metadataStatus)?1:0;return Number(b.exact)-Number(a.exact)||b.score-a.score||b.matched.length-a.matched.length||taste(b)-taste(a)||(b.personal||0)-(a.personal||0)||quality(b.book)-quality(a.book)||a.book.title.localeCompare(b.book.title);}
-function recommendations(profile,c,{includeRead=false}={}){
+function recommendations(profile,c,{includeRead=false,candidateIds=null}={}){
  const omitted=includeRead?new Set():excludedIds(profile),blockedWorks=feedbackBlockedWorks();
- const ranked=books.filter(b=>(!root.PersonalLibrary||root.PersonalLibrary.contains(b.id))&&!omitted.has(b.id)&&!blockedWorks.has(b.workKey)).map(b=>{
+ const ranked=books.filter(b=>(!candidateIds||candidateIds.has(b.id))&&(!root.PersonalLibrary||root.PersonalLibrary.contains(b.id))&&!omitted.has(b.id)&&!blockedWorks.has(b.workKey)).map(b=>{
   const result=evaluate(b,c);
   const personal=personalScore(b,profile);
   return {...result,personal};
@@ -159,10 +159,10 @@ function descriptionTerms(text,profile){
  const seen=new Set(),unique=terms.filter(t=>{const key=t.label+'|'+Boolean(t.negative);if(seen.has(key))return false;seen.add(key);return true;});
  return unique;
 }
-function describeRecommendations(profile,text,{includeRead=false}={}){
+function describeRecommendations(profile,text,{includeRead=false,candidateIds=null}={}){
  const terms=descriptionTerms(text,profile),omitted=includeRead?new Set():excludedIds(profile),blockedWorks=feedbackBlockedWorks();
  if(terms.some(t=>t.unsupported))return {terms,rows:[],unsupported:'Use single ingredients around “or”, and commas for shared details: romance, cozy or hopeful.'};
- const rows=books.filter(b=>(!root.PersonalLibrary||root.PersonalLibrary.contains(b.id))&&!omitted.has(b.id)&&!blockedWorks.has(b.workKey)).map(book=>{
+ const rows=books.filter(b=>(!candidateIds||candidateIds.has(b.id))&&(!root.PersonalLibrary||root.PersonalLibrary.contains(b.id))&&!omitted.has(b.id)&&!blockedWorks.has(b.workKey)).map(book=>{
   const tags=[...book.genres,...book.moods,...book.atmospheres,...book.tropes,...book.dynamics,...book.relationships,...(book.externalSubjects||[])];
   const normalized=tags.map(normalize),description=normalize(book.rawTitle+' '+book.author+' '+(book.searchDescription||''));
   const checkTerm=term=>{
