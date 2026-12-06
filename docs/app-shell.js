@@ -123,48 +123,45 @@ function revealSettings(target){
 }
 let noteBook = '';
 function renderNotes(){
- const root=$('room-notes'), books=$('room-note-books');
- const query=$('room-note-search').value.trim().toLocaleLowerCase();
+ const root=$('room-notes'),books=$('room-note-books'),query=$('room-note-search').value.trim().toLocaleLowerCase();
  const type=document.querySelector('[data-note-type][aria-pressed="true"]').dataset.noteType;
- const annotated=files.filter(file=>file.annotations?.length);
+ const annotated=files.filter(file=>file.annotations?.length),focused=books.contains(document.activeElement)?document.activeElement.closest('[data-key]')?.dataset.key:null;
  if(!annotated.some(file=>file.key===noteBook))noteBook='';
- root.replaceChildren();
- const addBook=(title,key,item)=>{
-   const select=button('',()=>{
-     noteBook=key;
-     renderNotes();
-     books.querySelector('[aria-pressed="true"]').focus();
-   },'room-note-book');
-   if(item)select.append(jacket(item,true));
-   select.append(el('span',title));
-   select.setAttribute('aria-pressed',String(noteBook===key));
-   books.append(select);
+ root.replaceChildren();books.replaceChildren();let count=0;
+ const addBook=(title,key,file)=>{
+   const select=button('',()=>{noteBook=key;renderNotes();[...books.children].find(n=>n.dataset.key===key)?.focus({preventScroll:true});},'room-note-book');
+   select.dataset.key=key;select.setAttribute('aria-pressed',String(noteBook===key));
+   if(file){const linked=items.find(item=>item.file?.key===key)||items.find(item=>linkedTo(file,item));select.append(jacket({...linked,id:linked?.id||'file:'+key,title:file.title,author:file.author,file},true));}
+   const copy=el('span',undefined,'room-note-book-copy');copy.append(el('span',title));
+   if(file)copy.append(el('small',file.kind.toUpperCase()+' · '+file.annotations.length+' '+(file.annotations.length===1?'annotation':'annotations')));
+   select.append(copy);books.append(select);
  };
- if(!books.contains(document.activeElement)||books.querySelector('[aria-pressed="true"]')?.dataset.key!==noteBook){
-   books.replaceChildren();
-   if(annotated.length)addBook('All books','');
-   for(const file of annotated)addBook(file.title,file.key,items.find(item=>item.file?.key===file.key));
-   [...books.children].forEach((child,index)=>{child.dataset.key=index?annotated[index-1].key:'';});
- }
+ if(annotated.length)addBook('All books','');
+ for(const file of annotated)addBook(file.title,file.key,file);
+ if(focused!==null)[...books.children].find(n=>n.dataset.key===focused)?.focus({preventScroll:true});
+ const paths={bookmark:'M6 3h12v19l-6-4-6 4Z',highlight:'m4 17 11-11 4 4L8 21H4z M14 7l3-3 4 4-3 3',note:'M4 3h16v18H4z M8 7h8 M8 11h8 M8 15h5'};
  for(const file of annotated){
    if(noteBook&&file.key!==noteBook)continue;
-   const matches=file.annotations.filter(annotation=>(!type||annotation.type===type)&&
-     [file.title,file.author,annotation.note,annotation.quote].some(value=>value?.toLocaleLowerCase().includes(query)));
+   const matches=file.annotations.filter(annotation=>(!type||annotation.type===type)&&[file.title,file.author,annotation.note,annotation.quote].some(value=>String(value||'').toLocaleLowerCase().includes(query))).sort((a,b)=>(a.page||0)-(b.page||0)||(a.created||0)-(b.created||0));
    if(!matches.length)continue;
-   const group=el('section',undefined,'room-note-group');
-   group.append(el('h2',file.title));
+   const group=el('section',undefined,'room-note-group');group.append(el('h2',file.title));if(annotated.filter(other=>other.title===file.title&&other.author===file.author).length>1)group.append(el('p',file.kind.toUpperCase()+' · '+file.filename,'room-note-edition'));
    for(const annotation of matches){
-     const note=el('article',undefined,'room-note');
-     const kind={bookmark:'Bookmark',highlight:'Highlight',note:'Note'}[annotation.type]||'Note';
-     note.append(el('span',(file.kind==='epub'?'Section ':'Page ')+annotation.page+' · '+kind,'room-note-location'));
-     if(annotation.note)note.append(el('p',annotation.note));
+     const note=el('article',undefined,'room-note');note.dataset.annotation=annotation.id;note.dataset.file=file.key;
+     const kind={bookmark:'Bookmark',highlight:'Highlight',note:'Note'}[annotation.type]||'Note',header=el('div',undefined,'room-note-location'),icon=el('span',undefined,'room-note-icon');icon.setAttribute('aria-hidden','true');
+     icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[annotation.type]||paths.note)+'"/></svg>';
+     header.append(icon,el('span',(file.kind==='epub'?'Section ':'Page ')+annotation.page+' · '+kind));note.append(header);
      if(annotation.quote)note.append(el('blockquote',annotation.quote));
-     note.append(href(annotation.type==='bookmark'?'Continue reading ↗':'Open passage ↗',roomUrl({book:file.key,annotation:annotation.id}),'text-button'));
-     group.append(note);
+     if(annotation.note)note.append(el('p',annotation.note,'room-note-personal'));
+     if(!annotation.note&&!annotation.quote)note.append(el('p',annotation.type==='bookmark'?'Return to this place in the book.':'Open this passage in the reader.','room-note-placeholder'));
+     note.append(href(annotation.type==='bookmark'?'Continue reading ↗':'Open passage ↗',roomUrl({book:file.key,annotation:annotation.id,from:'notes'}),'text-button'));group.append(note);count++;
    }
    root.append(group);
  }
- if(!root.childElementCount)root.append(el('p',annotated.length?'No annotations match these filters.':'Your highlights, bookmarks, and reading notes will gather here. Open a book to add your first one.'));
+ let status=$('room-notes-status');if(!status){status=el('p','','sr-only');status.id='room-notes-status';status.setAttribute('role','status');$('room-note-search').parentElement.append(status);}status.textContent=count+' '+(count===1?'annotation':'annotations')+' shown';
+ if(!count){const empty=el('section',undefined,'room-notes-empty');empty.append(el('h2',annotated.length?'No notes match this view.':'Your notes begin with a passage.'),el('p',annotated.length?'Try another book, note type, or search term.':'Highlights, bookmarks, and personal notes will gather here as you read.'));
+   if(annotated.length)empty.append(button('Clear search and filters',()=>{$('room-note-search').value='';noteBook='';for(const b of document.querySelectorAll('[data-note-type]'))b.setAttribute('aria-pressed',String(!b.dataset.noteType));renderNotes();}));
+   else empty.append(href('Open your library','#library','gold-button'));root.append(empty);
+ }
 }
 async function refresh(){if(refreshing){again=true;return;}refreshing=true;try{window.PersonalLibrary.reloadStored?.();try{const stored=JSON.parse(store.getItem(KEY)||'null');if(stored)layout=validateLayout(stored);}catch{}files=await readerFiles();const live=new Set(files.filter(f=>f.cover?.blob).map(f=>f.key+':'+f.coverRevision));for(const [key,url]of urls)if(!live.has(key)){URL.revokeObjectURL(url);urls.delete(key);}items=PersonalLibrary.books.map(book=>({...book,file:fileFor(book)}));for(const item of items)if(item.file){const colour=await fileColour(item.file);if(colour)item.color=colour;}for(const file of files)if(!items.some(b=>b.file?.key===file.key)&&!PersonalLibrary.books.some(b=>linkedTo(file,b)))items.push({id:'file:'+file.key,title:file.title,author:file.author,color:'#31483d',file,orphan:true});renderLibrary();renderHome();renderNotes();}catch(error){message('Your reading files could not be opened: '+error.message);}finally{refreshing=false;if(again){again=false;refresh();}}}
 async function start(){if(document.readyState!=='complete')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));for(let i=0;i<200&&(!window.DiscoverApp||!$('backup-download'));i++)await new Promise(r=>setTimeout(r,50));if(!window.DiscoverApp)return;setup();await refresh();setupDrive();}
