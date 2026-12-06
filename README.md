@@ -23,7 +23,7 @@ Personal and demonstration modes have separate libraries, preferences, feedback,
 
 The bookshelf supports walnut, ivory, and forest finishes; series/title/author/colour/recent sorting; cover-facing, spine-facing and horizontal books; and plants, vases, bookends, and hourglasses. Books and decorations can be dragged after sorting. Book-position controls provide an alternative for touch and keyboard use. A sort is applied when selected or reapplied; subsequent manual arrangements are preserved. File-backed spines use a locally sampled cover colour; generated spines do not represent the printed book's actual spine. Large collections use pages of up to 36 books rather than rendering every book at once.
 
-Reading status is independent of file ownership and recommendation exclusions. An upload starts as **To read**; opening a book starts/resumes **Reading** unless you previously marked it finished or did not finish. Reaching the last page does not automatically mark a book finished. Adding an ebook never deletes a TBR entry.
+Reading status is independent of file ownership and recommendation exclusions. An upload starts as **To read**; opening a book starts/resumes **Reading** unless you previously marked it finished or did not finish. Finished books and books marked **Did not finish** stay out of Home’s Continue reading section; changing the status back to Reading restores the resume card. Reaching the last page does not automatically mark a book finished. Adding an ebook never deletes a TBR entry.
 
 ## The Reading Room
 
