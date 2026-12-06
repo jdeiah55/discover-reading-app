@@ -15,8 +15,8 @@ Personal and demonstration modes have separate libraries, preferences, feedback,
 
 ## Your reading space
 
-- **Home** keeps continued reading, personalized thematic selections, saved books, and recent additions together.
-- **Find a book** contains descriptive requests, structured filters, explained recommendations, and Fate.
+- **Home** keeps continued reading, a direct selection of personalized book covers, saved books, and recent additions together.
+- **Find a book** contains descriptive requests, structured filters, explained recommendations, Fate, and the full thematic reading paths.
 - **Library** offers a visual bookshelf and list view. Filter reading status separately from **Ready to read**, which means a PDF or EPUB is available in this browser.
 - **Notes** gathers highlights, bookmarks, and reading notes with links back to their locations.
 - **Settings** contains preferences, library management, backups, metadata controls, and connection setup.

@@ -55,5 +55,33 @@
     "No reader study or new metadata-accuracy measurement",
     "Large-library check used 1300 list records, not 1300 full ebook files",
     "Screenshots and executable browser harnesses remain in the development workspace; this file is a result summary"
-  ]
+  ],
+  "visual_fidelity": {
+    "date": "2026-12-06",
+    "scope": "Actual browser renders, not image-generation mockups; synthetic public-domain title identities and reading positions, no private user books",
+    "reference_viewport": "1586 x 992",
+    "verified": [
+      "Home cover-based personalized selection, original full thematic paths retained in Find a book",
+      "Botanical sidebar and line icons",
+      "Locally bundled OFL EB Garamond typography",
+      "Transparent moon/book hero, decorative frames and cover artwork",
+      "Three-compartment shelf rows, photorealistic ornaments, foil spine decoration, new-arrivals tray",
+      "Small collections distributed over three shelf rows without adding fake books",
+      "Existing uploads retain their real extracted covers",
+      "390px mobile containment"
+    ],
+    "measured_library_shelf": {
+      "x": 274,
+      "y": 266.5,
+      "width": 1282,
+      "height": 581
+    },
+    "reference_library_shelf_approximate": {
+      "x": 250,
+      "y": 269,
+      "width": 1318,
+      "height": 575
+    },
+    "limitation": "Generated artwork and actual library content differ from the illustrative reference; not a pixel-identical screenshot."
+  }
 }
