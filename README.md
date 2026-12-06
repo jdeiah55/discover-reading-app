@@ -19,7 +19,7 @@ Personal and demonstration modes have separate libraries, preferences, feedback,
 - **Find a book** contains descriptive requests, structured filters, explained recommendations, Fate, saved moods, and illustrated thematic reading paths. The ivy and softer-reading banners remain visible, with an explicit empty state when no eligible supported books can be shown. Other available paths remain under **More reading paths**. The Hopeful example runs a recognized mood search; **A shorter read** applies a supported length limit of 350 pages. Missing length information does not satisfy that limit.
 - **Library** offers a visual bookshelf and list view. Filter reading status separately from **Ready to read**, which means a PDF or EPUB is available in this browser.
 - **Notes** gathers highlights, bookmarks, and reading notes in a cover-based notebook. Search passage text, personal notes, titles or authors; filter by type or reading file. Different file copies retain separate annotations. Passage links open the original PDF page or EPUB location, with a return link to Notes.
-- **Settings** contains preferences, library management, backups, metadata controls, and connection setup.
+- **Settings** organizes reading preferences, automatic enrichment, backups and connected services into four cards. **Needs attention** brings together missing reading-file identities and recorded unresolved source conflicts; review or correct these without treating every unknown genre or trope as an error. Advanced import and processing controls remain available under **Advanced library tools**. Original files and per-file note exports are accessible separately from the library backup.
 
 The bookshelf supports walnut, ivory, and forest finishes; series/title/author/colour/recent sorting; cover-facing, spine-facing and horizontal books; and plants, vases, bookends, and hourglasses. Books and decorations can be dragged after sorting. Book-position controls provide an alternative for touch and keyboard use. A sort is applied when selected or reapplied; subsequent manual arrangements are preserved. File-backed spines use a locally sampled cover colour; generated spines do not represent the printed book's actual spine. Large collections use pages of up to 36 books rather than rendering every book at once.
 
@@ -83,7 +83,7 @@ Imports are limited to 10 MB and 10,000 rows. Unsupported formats and ambiguous 
 
 ## Automatic metadata enrichment
 
-Automatic enrichment is enabled by default and can be disabled under **Give your books a little more detail** in library management. **Pause**, **Resume** and assignment undo remain available. A paused queue is not silently resumed merely because another title is added.
+Automatic enrichment is enabled by default and can be disabled with **Enrich new books automatically** in Settings. **Manage enrichment** opens the detailed processing controls. **Pause**, **Resume** and assignment undo remain available. A paused queue is not silently resumed merely because another title is added.
 
 The connected service looks up public book identities through Google Books and Open Library. With AI extraction enabled, Gemini proposes labels linked to returned passages. The browser screens these suggestions before assigning supported details, preserves reader corrections, and refreshes filters and active results as working records change. Existing bundled records can also supply information immediately.
 
