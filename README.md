@@ -15,15 +15,17 @@ Personal and demonstration modes have separate libraries, preferences, feedback,
 
 ## The Reading Room
 
-[Open the PDF reader preview](https://jdeiah55.github.io/discover-reading-room/reader.html)
+[Open the PDF and EPUB reader preview](https://jdeiah55.github.io/discover-reading-room/reader.html?v=reader-epub-20261206)
 
-Import multiple PDFs and read them with light, sepia or dark appearance, scrolling or animated page turning. The reader retains your last page, bookmarks, passage highlights and page or passage notes. Notes can be exported and restored for the same PDF, and the original PDF can be downloaded unchanged. Titles and authors can be corrected when embedded PDF information is missing or inaccurate.
+Import multiple PDF and EPUB files together using the file chooser or drag-and-drop. Startup, storage and per-file import failures are displayed instead of leaving an inactive upload area. Imports show progress, detect duplicate file contents, and continue past unsupported files.
 
-PDF bytes and reading annotations are stored locally in IndexedDB, independently of the recommendation library. They are not sent to the metadata service or committed to this repository. The preview does not yet attach PDFs to recommendation cards or analyze book contents with AI. Personal and demo reading shelves are separate.
+Both formats support light, sepia and dark appearance, bookmarks, passage highlights, notes, editable title/author information, and saved reading positions. PDFs support scrolling and animated page turning. EPUBs support scrolling within sections and reflowable paginated reading with adjustable text size. EPUB position is saved using a content location rather than a fixed page number. Notes can be exported and restored for the exact same file, and original files can be downloaded unchanged.
 
-Each PDF is limited to 50 MB. Duplicate detection uses the file's SHA-256 digest. Corrupt and password-protected files are reported individually; other imports can continue. Browser storage capacity varies, and clearing browser data can remove PDFs and annotations. Keep original files and export notes. Scanned pages may have no selectable text; page notes and bookmarks remain available. Dark appearance applies a visual filter to PDF pages, which can affect illustrations. Page-turn animation uses buttons to preserve passage selection, and reduced-motion settings shorten the transition. Notes are stored separately rather than embedded into the downloaded original PDF.
+Book bytes and reading annotations stay locally in IndexedDB, independently of the recommendation library. They are not sent to the metadata service or committed to this repository. The preview does not yet attach files to recommendation cards or analyze book contents with AI. Personal and demo reading shelves are separate.
 
-Rendering uses [Mozilla PDF.js](https://mozilla.github.io/pdf.js/) 6.5.438 (Apache-2.0); page turning uses [StPageFlip](https://github.com/Nodlik/StPageFlip) 2.0.7 (MIT). Vendored licenses are included under `docs/vendor/`. The reader is an initial functional prototype; complex layouts, very large collections, and broad browser compatibility need further evaluation.
+Each book is limited to 50 MB. Browser storage capacity varies; keep originals and export notes. Scanned PDFs may have no selectable text. Password-protected PDFs and recognized DRM-protected EPUBs are unsupported. EPUB scripts and popups are disabled, and rendered chapter content is restricted to local resources. PDF dark appearance is a visual filter that can affect illustrations. Notes are stored separately rather than embedded in original files. EPUB pagination currently uses reflow rather than the PDF curl effect.
+
+PDF rendering uses the compatibility build of [Mozilla PDF.js](https://mozilla.github.io/pdf.js/) 6.5.438 (Apache-2.0), with [StPageFlip](https://github.com/Nodlik/StPageFlip) 2.0.7 (MIT) for PDF turns. EPUB rendering uses [EPUB.js](https://github.com/futurepress/epub.js) 0.3.93 and JSZip 3.10.2. Vendored licenses are included under `docs/vendor/`. Synthetic PDF/EPUB checks cover imports, reading tools, persistence and visible startup failures; this remains a prototype requiring wider real-book and browser testing.
 
 ## How to use Discover
 

@@ -22,5 +22,21 @@
     "No full-book AI classification or connection to recommendation records in this preview",
     "No cross-device synchronization or guaranteed permanent browser storage",
     "Not a complete Discover regression run"
-  ]
+  ],
+  "epubAndImportChecks": {
+    "date": "2026-12-06",
+    "status": "passed locally",
+    "fixtures": "Synthetic three-section EPUB and six-page PDF; no reader files changed",
+    "checks": [
+      "Mixed PDF/EPUB shelf drag-drop",
+      "EPUB chooser import and duplicate detection",
+      "EPUB embedded metadata and selectable content",
+      "EPUB passage highlighting, notes and bookmarks",
+      "Theme, text size and pagination changes",
+      "Section navigation and content-location persistence after reload",
+      "Mobile layout",
+      "Visible error when reader module is blocked"
+    ],
+    "scope": "PDF twelve-scenario checks rerun after compatibility and import changes; EPUB-specific checks separate from broader Discover regression"
+  }
 }

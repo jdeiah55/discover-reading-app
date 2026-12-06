@@ -46,6 +46,10 @@ def versioned(match):
     digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
     return match.group(1) + name + '?v=' + digest + match.group(3)
 html = re.sub(r'((?:src|href)=")([^"?]+\.(?:js|css))(\")', versioned, html)
+boot = target / 'reader-boot.js'
+reader_script = target / 'reader.js'
+if boot.exists() and reader_script.exists():
+    boot.write_text(boot.read_text(encoding='utf-8').replace('reader-epub-20261206', hashlib.sha256(reader_script.read_bytes()).hexdigest()[:12]), encoding='utf-8')
 reader = target / 'reader.html'
 if reader.exists():
     reader.write_text(re.sub(r'((?:src|href)=")([^"?]+\.(?:js|css))(\")', versioned, reader.read_text(encoding='utf-8')), encoding='utf-8')
