@@ -46,12 +46,14 @@ function setup(){document.body.classList.add('reading-app');
  $('craving').placeholder='A setting, a mood, a character dynamic…';
  $('interpret').textContent='Find my next read';
  const examples=$('finder').querySelector('.examples');
- for(const [sample,label] of [['Something hopeful','Something hopeful'],['A shorter read','A shorter read']]){
-   const chip=el('button',label);
-   chip.dataset.example=sample;
-   chip.onclick=()=>{$('craving').value=sample;$('craving').dispatchEvent(new Event('input',{bubbles:true}));$('craving').focus();};
-   examples.append(chip);
+ for(const [sample,label,recipe] of [['Hopeful','Something hopeful',{kind:'description',query:'Hopeful'}],['350','A shorter read',{kind:'curated',criteria:{mood:'',atmosphere:'',genre:'',trope:'',dynamic:'',author:'',format:'',relationship:'',maxPages:350,exclude:[]}}]]){
+   const chip=el('button',label);chip.dataset.finderExample=sample;
+   chip.title=sample==='350'?'Books with a supported length of 350 pages or fewer':'Search for the Hopeful reading mood';
+   chip.onclick=()=>DiscoverApp.applyRecipe(recipe);examples.append(chip);
  }
+ const pathPreferences=el('details',undefined,'room-path-preferences');pathPreferences.append(el('summary','Refine these reading paths'));
+ for(const node of [$('personal-discovery').querySelector('.feed-focus'),$('feed-focus-note')])if(node)pathPreferences.append(node);
+ $('personal-discovery').append(pathPreferences);
 const empty=el('div',undefined,'room-discover-empty');empty.id='room-discover-empty';empty.append(el('p','Add a book list or your PDF and EPUB books to begin.'),button('Add books',openAdd,'gold-button'));discover.prepend(empty);
  const library=screen('library');library.innerHTML='<h1>Your library</h1><p class="room-subtitle">All your books, in one place.</p><label class="sr-only" for="room-query">Search your library</label><input type="search" id="room-query" placeholder="Search your library"><div class="room-status-tabs" role="group" aria-label="Reading status"><button data-status="all" aria-pressed="true">All books</button><button data-status="to-read">To read</button><button data-status="reading">Reading</button><button data-status="paused">Paused</button><button data-status="finished">Finished</button><button data-status="dnf">Did not finish</button></div><div class="room-library-toolbar"><div class="room-view"><button id="room-shelf-view" aria-pressed="true">▥ Bookshelf</button><button id="room-list-view" aria-pressed="false">☷ List</button></div><label class="room-ready"><input type="checkbox" id="room-ready"> Ready to read</label><label class="sr-only" for="room-sort">Sort your shelf</label><select id="room-sort"><option value="series">Series order</option><option value="title">Title A–Z</option><option value="author">Author</option><option value="colour">Colour</option><option value="added">Recently added</option></select><button id="room-customize">Customize shelf</button></div><p id="room-library-count" class="small-muted" role="status"></p><div id="room-shelf" class="room-bookcase"></div><div id="room-list" hidden></div><div class="room-arrangement"><span>Drag books to arrange your shelf, or open a book for move controls.</span><button id="room-reapply" class="text-button">Reapply sort</button></div><nav id="room-pages" class="chapter-pager" aria-label="Library pages"></nav>';
  const detailed=el('details',undefined,'room-detailed');detailed.append(el('summary','Browse detailed book cards'));move('library-browser',detailed);const arrivals=el('section',undefined,'room-library-arrivals');arrivals.id='room-library-arrivals';library.append(arrivals,detailed);
