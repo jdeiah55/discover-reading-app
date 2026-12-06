@@ -1,27 +1,39 @@
-# Discover — Personal Library Recommendations
+# Discover — Your Personal Reading Room
 
-Discover helps readers choose what to read next from their own book collection. Import a list, describe the experience you want or select filters, then inspect the information supporting each suggestion.
+Discover brings book discovery, a personal bookshelf, and PDF/EPUB reading into one browser app. Add a book list or your own reading files, choose a story through descriptive requests or filters, and keep your reading place and notes.
 
-**Use Discover directly in your browser, without installation or sign-in.**
+**Use Discover directly in your browser, without installation or a Discover account.**
 
 ## Open the website
 
 | Mode | Link | What opens |
 |---|---|---|
-| **Personal mode** | [Start your own library](https://jdeiah55.github.io/discover-reading-room/?v=20261101-modes) | An empty personal space on first use; your additions are remembered afterward. |
-| **Demonstration mode** | [Explore the sample collection](https://jdeiah55.github.io/discover-reading-room/?demo=1&v=20261101-modes) | A separate collection of 116 entries representing 115 distinct stories. Suitable for assessment without preparing an import. |
+| **Personal mode** | [Start your own library](https://jdeiah55.github.io/discover-reading-room/?v=reading-app-20261206) | An empty personal space on first use; your additions are remembered afterward. |
+| **Demonstration mode** | [Explore the sample collection](https://jdeiah55.github.io/discover-reading-room/?demo=1&v=reading-app-20261206) | A separate collection of 116 entries representing 115 distinct stories. Suitable for assessment without preparing an import. |
 
 Personal and demonstration modes have separate libraries, preferences, feedback, saved books and enrichment progress. Switching modes does not replace the other collection. These spaces are local to each browser; they are not accounts synchronized between devices.
 
+## Your reading space
+
+- **Home** keeps continued reading, personalized thematic selections, saved books, and recent additions together.
+- **Find a book** contains descriptive requests, structured filters, explained recommendations, and Fate.
+- **Library** offers a visual bookshelf and list view. Filter reading status separately from **Ready to read**, which means a PDF or EPUB is available in this browser.
+- **Notes** gathers highlights, bookmarks, and reading notes with links back to their locations.
+- **Settings** contains preferences, library management, backups, metadata controls, and connection setup.
+
+The bookshelf supports walnut, ivory, and forest finishes; series/title/author/colour/recent sorting; cover-facing, spine-facing and horizontal books; and plants, vases, bookends, and hourglasses. Books and decorations can be dragged after sorting. Book-position controls provide an alternative for touch and keyboard use. A sort is applied when selected or reapplied; subsequent manual arrangements are preserved. File-backed spines use a locally sampled cover colour; generated spines do not represent the printed book's actual spine. Large collections use pages of up to 36 books rather than rendering every book at once.
+
+Reading status is independent of file ownership and recommendation exclusions. An upload starts as **To read**; opening a book starts/resumes **Reading** unless you previously marked it finished or did not finish. Reaching the last page does not automatically mark a book finished. Adding an ebook never deletes a TBR entry.
+
 ## The Reading Room
 
-[Open the PDF and EPUB reader preview](https://jdeiah55.github.io/discover-reading-room/reader.html?v=reader-epub-20261206)
+[Open the PDF and EPUB reader](https://jdeiah55.github.io/discover-reading-room/reader.html?v=reading-app-20261206)
 
 Import multiple PDF and EPUB files together using the file chooser or drag-and-drop. Startup, storage and per-file import failures are displayed instead of leaving an inactive upload area. Imports show progress, detect duplicate file contents, and continue past unsupported files.
 
-Open **Your reading room** from Discover to import PDFs and EPUBs. Exact title-and-author matches connect to existing library entries. For other files, choose **Connect to Discover**, select an existing entry or confirm a new title and author, and return to Discover. Adding a confirmed title uses the existing metadata-enrichment workflow; file contents and annotations remain local. From a book's details, **Attach a PDF or EPUB** connects your copy directly. Connected cards show Read/Continue links and the attached file's cover.
+Choose **Add books → Upload PDF or EPUB books**. Files with embedded title and author information automatically join the same collection as list imports and enter the existing enrichment workflow. Exact normalized title-and-author matches reuse an entry; different editions can attach to the same library identity without replacing their separate reading files or notes. Missing author information remains visible for review rather than guessing. Use **Review book details** only when identity needs correcting. From book details, **Attach a PDF or EPUB** adds a copy directly. Book details and recommendation cards retain Read/Continue links and attached cover images.
 
-Removing a Discover entry does not delete its reading file or notes; removing a reading file does not delete the recommendation entry. Files are not silently re-added to Discover after removal. Discover's library/taste backup does not include Reading Room files or annotations: retain originals and export reading notes separately.
+Removing a Discover entry does not delete its reading file or notes; removing a reading file does not delete the recommendation entry. Files are not silently re-added to Discover after removal. Discover's library/taste backup includes shelf arrangements and reading statuses, but does not include Reading Room files or annotations: retain originals and export reading notes separately. Earlier backups remain readable.
 
 EPUB covers are extracted from their designated embedded cover image. PDF jackets initially show a rendered first-page preview. Use **Change cover** to select another PDF page, upload a JPEG/PNG/WebP image, restore an embedded cover, or keep the designed Discover jacket. Existing reader entries receive missing covers in the background, while manual choices are retained. Cover thumbnails stay in browser storage with the imported file. An embedded cover or page preview is not independent verification of an edition's artwork.
 
@@ -33,14 +45,22 @@ Each book is limited to 50 MB. Browser storage capacity varies; keep originals a
 
 PDF rendering uses the compatibility build of [Mozilla PDF.js](https://mozilla.github.io/pdf.js/) 6.5.438 (Apache-2.0), with [StPageFlip](https://github.com/Nodlik/StPageFlip) 2.0.7 (MIT) for PDF turns. EPUB rendering uses [EPUB.js](https://github.com/futurepress/epub.js) 0.3.93 and JSZip 3.10.2. Vendored licenses are included under `docs/vendor/`. Synthetic PDF/EPUB checks cover imports, reading tools, persistence and visible startup failures; this remains a prototype requiring wider real-book and browser testing.
 
+## Google Drive import
+
+Settings includes selected-file import through Google Picker with the `drive.file` scope. The website owner must register a Google Cloud project, enable the Google Picker and Drive APIs, configure an OAuth web client for the deployed origin, and provide that client's public ID, Cloud project number, and a referrer-restricted Picker API key. Enter these public identifiers under Settings; do not enter client secrets. Use the same Cloud project for the identifiers. If the OAuth app is in testing, the intended Google accounts must be allowed as test users.
+
+Google sign-in tokens stay in memory and are not saved in browser storage or the repository. The selected files are downloaded into the same local import pipeline; Drive originals are unchanged. This is selected-file import, not background folder synchronization or cross-device storage. Without a configured Google app, the interface reports that Drive is not connected. The SDK/download path has controlled mock checks; real-account authorization has not been verified for this deployment.
+
+Google setup reference: [Integrate Google Picker into web apps](https://developers.google.com/workspace/drive/picker/guides/web-picker).
+
 ## How to use Discover
 
 1. **Choose your starting point.** Open personal mode to bring your own collection, or demonstration mode to explore the supplied sample.
-2. **Add books.** Upload a CSV, TSV or TXT list, or use **Add one book**. **Add another book list** merges additions without replacing existing entries. Replacing the entire collection is a separate confirmed action.
+2. **Add books.** Use **Add books** for PDF/EPUB files, a CSV/TSV/TXT list, or an individual title and author. **Add another book list** merges additions without replacing existing entries. Replacing the entire collection is a separate confirmed action.
 3. **Let details enrich automatically.** Enrichment starts after an import or addition. Books added during an active run join its queue. You can use the available library information while processing continues.
 4. **Express what you want.** Use **Describe the feeling** for a recognized descriptive request, or **Curate my read** for explicit filter selections. Supported wording includes character-role equivalents and selected mood, trope and structure synonyms, such as heroine/woman/lady, hopeful/optimistic, secret/hidden identity, and duet/duology. Interpretation remains bounded; unrecognized details are not silently discarded, and synonyms do not add evidence to a book. Available filter choices reflect the current library's information.
 5. **Inspect the suggestions.** Open a book's matching details to distinguish supported conditions from unresolved information. When no complete match is established, qualified partial alternatives may appear.
-6. **Refine and preserve your experience.** Save titles, tune your taste, correct book details, give feedback or exclude a title from recommendations. Export a complete backup to move or preserve your browser data.
+6. **Refine and preserve your experience.** Save titles, tune your taste, correct book details, give feedback or exclude a title from recommendations. Export a library/taste backup for your collection, preferences, shelf arrangement and statuses; keep original reading files and export reader notes separately.
 
 For an assessment-ready sequence and example filters, see [DEMO-GUIDE.md](DEMO-GUIDE.md).
 
