@@ -9,3 +9,72 @@
 #reading-stage{scrollbar-gutter:stable}
 
 .attachment-target{border-left:2px solid var(--gold);padding:8px 16px;margin-top:25px;color:#e2c887}.attachment-target p{line-height:1.6}.attachment-target a{font-size:13px}#connection-form input{width:100%}#connection-form .small-muted{font-size:12px;line-height:1.7;color:#bdc4b2}#connection-error{color:#e6ad90;font-size:13px}
+
+@font-face {
+  font-family: Room Garamond;
+  src: url('vendor/fonts/EBGaramond.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+body:has(#reader-view:not([hidden])) {
+  background: linear-gradient(#04150bd9,#04150bd9), url('literary-cloth.svg') repeat, #061a0e;
+  --reader-serif: 'Room Garamond', Georgia, serif;
+  --reader-border: #cba658;
+  --reader-corners: url('room-corner.svg') left top / 24px 24px no-repeat,
+    url('room-corner-tr.svg') right top / 24px 24px no-repeat,
+    url('room-corner-bl.svg') left bottom / 24px 24px no-repeat,
+    url('room-corner-br.svg') right bottom / 24px 24px no-repeat;
+}
+body:has(#reader-view:not([hidden])) :is(.room-header,footer) { display: none; }
+body:has(#reader-view:not([hidden])) main { padding: 8px 10px 0; max-width: none; }
+#reader-view .reader-heading {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);
+  padding: 4px 25px 9px; margin: 0 0 14px; border-bottom: 1px solid var(--reader-border);
+  background: var(--reader-corners); min-height: 70px;
+}
+.reader-book-identity { text-align: center; min-width: 0; }
+#reader-view .reader-heading h1 { font: 500 clamp(24px,3vw,38px)/1 var(--reader-serif); margin: 0 0 3px; }
+#reader-view .reader-heading p { font: italic 22px/1 var(--reader-serif); color: #e6c480; }
+.reader-library-link { display: flex; align-items: center; width: fit-content; gap: 14px; font: 24px var(--reader-serif); text-decoration: none; }
+.reader-library-link span { color: #ddb969; font: italic 40px/1 var(--reader-serif); border-right: 1px solid var(--reader-border); padding-right: 15px; }
+.reader-header-actions { display: flex; align-items: center; justify-content: end; gap: 10px; }
+#reader-view :is(button,select,.reader-options summary) { border-color: var(--reader-border); border-radius: 9px; }
+#reader-view .reader-header-actions > button, .reader-options summary { font: 22px/1 var(--reader-serif); }
+.reader-options { position: relative; }
+.reader-options summary { cursor: pointer; list-style: none; border: 1px solid var(--reader-border); padding: 9px 13px; color: #eccb83; }
+.reader-options .reader-toolbar { position: absolute; z-index: 25; display: grid; width: 208px; right: 0; top: 44px; background: #10271a; padding: 13px; border: 1px solid var(--reader-border); border-radius: 10px; box-shadow: 0 5px 15px #0008; }
+#reader-view #reader-status { margin: 0 0 6px; min-height: 0; }
+#reader-status:empty { display: none; }
+#reader-view .reading-layout { gap: 16px; margin: 0 7px; }
+#reader-view #reading-stage { height: clamp(460px,calc(100dvh - 204px),950px); border: 1px solid #d1ac6c; border-radius: 20px; padding-top: 14px; background: var(--paper); box-shadow: inset 0 0 35px #ad74424a, 0 5px 18px #0007; }
+body[data-theme=sepia] #reading-stage { background: radial-gradient(ellipse,#f7ead3 55%,#e3c89d); }
+#reader-view .reading-layout aside {
+  width: min(27%,370px); max-height: clamp(460px,calc(100dvh - 204px),950px); min-height: 220px;
+  border-color: var(--reader-border); border-radius: 15px;
+  background: var(--reader-corners), url('room-botanical-sidebar.png') right bottom / 145px auto no-repeat, #071e12;
+}
+#notes-panel h2 { font: italic 35px/1 var(--reader-serif); border-bottom: 1px solid var(--reader-border); padding-bottom: 16px; margin: 0 0 15px; }
+#annotations .annotation-item { border: 1px solid var(--reader-border); border-radius: 10px; padding: 10px; margin-top: 10px; font: 19px/1.25 var(--reader-serif); background: #0b2215; }
+#reader-view .page-navigation {
+  margin: 16px 0 0; padding: 11px clamp(12px,2vw,35px); border: 1px solid var(--reader-border);
+  border-radius: 13px; background: var(--reader-corners), #071a10; font: 20px var(--reader-serif);
+}
+#reader-view .page-navigation label { display: flex; align-items: center; gap: 5px; }
+#reader-view .page-navigation #reading-progress { margin: 0 auto 0 0; }
+#reader-view .reader-footnote { margin: 10px 9px; }
+@media(max-width:800px) {
+  #reader-view .reader-heading { grid-template-columns: minmax(0,1fr) auto; gap: 8px; padding: 8px 9px; }
+  .reader-book-identity { grid-row: 2; grid-column: 1/-1; }
+  .reader-library-link { font-size: 17px; gap: 7px; }
+  .reader-library-link span { font-size: 29px; padding-right: 8px; }
+  #reader-view .reader-header-actions > button, .reader-options summary { font-size: 17px; }
+  #reader-view .reading-layout { margin-inline: 0; }
+  #reader-view #reading-stage { height: 64dvh; min-height: 310px; border-radius: 12px; }
+  #reader-view .reading-layout aside { width: 100%; max-height: 50vh; }
+  #reader-view .page-navigation { font-size: 16px; }
+}
+
+@media(min-width:801px) {
+  #reader-view .reading-layout aside { height: clamp(460px,calc(100dvh - 204px),950px); }
+}
