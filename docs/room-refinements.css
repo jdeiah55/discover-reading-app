@@ -73,7 +73,7 @@ body[data-app-route=home][data-home-vibe=default]{--home-base:var(--home-cover-b
 /* Compose the original left illustration and right ornament without stretching either. */
 #screen-discover .theme-for-you{--path-ornament:url('path-general-v2.png');}
 #screen-discover .theme-academia{--path-ornament:url('path-ivy.png');}
-#screen-discover .theme-soft{--path-ornament:url('path-soft.png');}
+#screen-discover .theme-soft{--path-ornament:url('path-general-v2.png');}
 #screen-discover .theme-dark-comedy{--path-ornament:url('path-dark-comedy-v2.png');}
 #screen-discover .theme-why-choose{--path-ornament:url('path-why-choose-v2.png');}
 #screen-discover .theme-horror{--path-ornament:url('path-horror-v2.png');}
