@@ -59,3 +59,13 @@ body[data-app-route=home][data-home-motif=rose] #room-scene,body[data-app-route=
 body[data-app-route=home][data-home-motif=mirror] #room-scene{background-position:33.333% 100%;}
 body[data-app-route=home][data-home-motif=moon] #room-scene{background-image:url('finder-moon-stack.png');}
 body[data-app-route=home][data-home-motif=none] #room-scene{display:none;}
+
+/* One current book, with other ongoing reads tucked away. */
+#room-continue{grid-template-columns:minmax(0,1fr);}
+.room-reading-actions{display:flex;flex-direction:column;gap:9px;flex:0 0 auto!important;align-items:stretch;}
+.room-reading-actions a,.room-reading-actions button{font:14px Arial,sans-serif;text-align:center;min-height:36px;padding:8px 15px;}
+.room-other-reading{border:1px solid #ab8d4a66;border-radius:8px;padding:12px 18px;}
+.room-other-reading>summary{cursor:pointer;font:21px var(--serif);color:#d9c893;}
+.room-other-reading-list{display:grid;gap:14px;margin-top:16px;}
+body[data-app-route=home][data-home-vibe=default]{--home-base:var(--home-cover-base,#0a2116);--home-glow:var(--home-cover-glow,#8c733348);}
+@media(max-width:700px){.room-reading-card{flex-wrap:wrap;}.room-reading-card>div:not(.room-cover):not(.room-reading-actions){flex:1;min-width:130px;}.room-reading-actions{flex-direction:row;justify-content:flex-end;width:100%;}.room-reading-actions a,.room-reading-actions button{font-size:12px;}.room-reading-card small{margin-bottom:0;}.room-other-reading{padding:12px;}}
