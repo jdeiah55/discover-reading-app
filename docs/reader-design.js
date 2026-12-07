@@ -46,7 +46,7 @@
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('reader-focus');syncFullscreen();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement){document.body.classList.remove('reader-focus');syncFullscreen();}});syncFullscreen();
   const stage=document.getElementById('reading-stage');let press=null;document.addEventListener('reader-surface-tap',()=>{if(document.body.classList.contains('reader-focus'))document.body.classList.toggle('reader-controls-visible');});
-  stage.addEventListener('pointerdown',e=>{if(!e.target.closest('.page-drag-edge')&&e.isPrimary)press={x:e.clientX,y:e.clientY,time:Date.now()};else press=null;});
+  stage.addEventListener('pointerdown',e=>{if(!e.target.closest('.page-drag-edge,.note-pin,a[ref=epubjs-mk]')&&e.isPrimary)press={x:e.clientX,y:e.clientY,time:Date.now()};else press=null;});
   stage.addEventListener('pointerup',e=>{if(!press)return;const start=press;press=null;if(!document.body.classList.contains('reader-focus')||Math.hypot(e.clientX-start.x,e.clientY-start.y)>8||Date.now()-start.time>350||!getSelection()?.isCollapsed)return;document.body.classList.toggle('reader-controls-visible');});
   stage.addEventListener('pointercancel',()=>press=null);
   document.addEventListener('keydown',e=>{if(e.key==='Tab'&&document.body.classList.contains('reader-focus'))document.body.classList.add('reader-controls-visible');});

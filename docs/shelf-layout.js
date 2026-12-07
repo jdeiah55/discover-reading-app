@@ -1,7 +1,7 @@
 const watchers=new WeakMap();
 export function buildGroundedShelf(ctx){
  const {shelf,batch,layout,page,ordered,shelfBook,ornament,persist,message,rerender}=ctx;
- layout.placements||={};shelf.dataset.structure=layout.structure||'cubby';
+ layout.placements||={};shelf.dataset.structure=layout.structure||'traditional';for(const key of ['lighting','lightTone','backing','spacing'])shelf.dataset[key]=layout[key]||({lighting:'spot',lightTone:'warm',backing:'wood',spacing:'comfortable'}[key]);shelf.style.setProperty('--light-level',(layout.lightLevel??65)/100);
  const fullWidth=shelf.clientWidth||Math.max(260,innerWidth-(innerWidth>700?300:30));
  const width=Math.max(180,fullWidth-24),structure=shelf.dataset.structure;
  const columns=structure==='cubby'?(width>=850?3:width>=570?2:1):structure==='staggered'?(width>=570?2:1):1;
@@ -32,7 +32,7 @@ export function buildGroundedShelf(ctx){
    bay++;if(bay===columns){bay=0;row++;}
   }
  }
- const minRows=structure==='ladder'?4:3,rowCount=Math.max(minRows,Math.ceil(cells.length/columns));
+ const tiers=layout.tiers||5,rowCount=Math.max(tiers,Math.ceil(cells.length/columns)),caseCount=Math.ceil(rowCount/tiers),paddedRows=caseCount*tiers;
  let active=null,touch=null,suppressUntil=0;
  const place=(id,bay,clientX)=>{
   if(!id||!bay)return;const rect=bay.getBoundingClientRect(),unit=units.find(u=>u.id===id||u.ids?.includes(id));if(!unit)return;
@@ -54,15 +54,15 @@ export function buildGroundedShelf(ctx){
   node.addEventListener('pointercancel',()=>{touch=null;node.classList.remove('touch-arranging');});
   node.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const bay=node.closest('.room-shelf-bay'),p=layout.placements[id]||{row:Number(bay.dataset.row),bay:Number(bay.dataset.bay),x:Math.max(0,(parseFloat(node.style.left)||0)/Math.max(1,bayWidth-node.offsetWidth))};layout.placements[id]={row:Math.max(0,Math.min(40,p.row+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0))),bay:p.bay,x:Math.max(0,Math.min(1,p.x+(e.key==='ArrowRight'?.08:e.key==='ArrowLeft'?-.08:0)))};if(persist()){rerender();shelf.querySelector('[data-place-id="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});}});
  };
- for(let row=0;row<rowCount;row++){
+ let cabinet;for(let row=0;row<paddedRows;row++){if(row%tiers===0){cabinet=document.createElement('section');cabinet.className='room-case';cabinet.setAttribute('aria-label','Bookcase '+(Math.floor(row/tiers)+1)+' of '+caseCount);if(caseCount>1){const label=document.createElement('p');label.className='room-case-label';label.textContent='Bookcase '+(Math.floor(row/tiers)+1)+' of '+caseCount;shelf.append(label);}shelf.append(cabinet);}
   const line=document.createElement('div');line.className='room-shelf-row';line.style.setProperty('--shelf-columns',columns);
   for(let bay=0;bay<columns;bay++){
-   const cell=document.createElement('div');cell.className='room-shelf-bay';cell.dataset.row=row;cell.dataset.bay=bay;cell.dataset.capacity=bayWidth;
+   const cell=document.createElement('div');cell.className='room-shelf-bay';cell.dataset.row=row;cell.dataset.bay=bay;cell.dataset.capacity=bayWidth;cell.style.setProperty('--bay-glow',Math.min(220,bayWidth)+'px');const light=document.createElement('span');light.className='room-shelf-light';light.setAttribute('aria-hidden','true');cell.append(light);
    cell.addEventListener('dragover',e=>{e.preventDefault();cell.classList.add('drop-surface');});cell.addEventListener('dragleave',()=>cell.classList.remove('drop-surface'));
    cell.addEventListener('drop',e=>{e.preventDefault();e.stopImmediatePropagation();const id=active||e.dataTransfer.getData('text/plain');place(id,cell,e.clientX);},true);
    for(const unit of (cells[row*columns+bay]||[]).sort((a,b)=>a.x-b.x)){unit.node.style.left=unit.x+'px';unit.node.style.setProperty('--unit-width',unit.width+'px');cell.append(unit.node);if(unit.ids)for(const node of unit.node.children)bind(node);else bind(unit.node);}
    line.append(cell);
-  }shelf.append(line);
+  }cabinet.append(line);
  }
  if(!watchers.has(shelf)){let old=fullWidth,timer;const observer=new ResizeObserver(entries=>{const w=entries[0].contentRect.width;if(w<100||Math.abs(w-old)<3)return;old=w;clearTimeout(timer);timer=setTimeout(rerender,100);});observer.observe(shelf);watchers.set(shelf,observer);}
 }
