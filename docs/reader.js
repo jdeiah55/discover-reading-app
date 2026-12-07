@@ -1,4 +1,4 @@
-import {extractFileMetadata} from './file-extraction.js';
+import {extractFileMetadata} from './file-extraction.js?v=metadata-audit-4';
 import {identity,libraryEntries,linkedTo,matchingEntries,requestedAttachment,queueConnection,discoverUrl,roomUrl,connectStoredFile} from './reader-links.js?v=app-2';
 import {imageThumbnail,pdfThumbnail,epubThumbnail,coverDescription} from './reader-covers.js?v=covers-1';
 let pdfjs;

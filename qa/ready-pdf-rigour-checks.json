@@ -1,7 +1,7 @@
 {
   "passed": true,
   "checks": [
-    "PDF opening-page declarations supply genres, mood, trope, series position, trilogy and validated ISBN; advertisements and page seven are excluded",
+    "PDF opening-page declarations supply genres, mood, trope, series position, trilogy and validated ISBN; advertisements and page thirteen are excluded",
     "Ready-to-read options use attached books only, including authors and story structure; full-library and attached-book drafts remain separate",
     "Curated results honor attached-file availability and locally extracted metadata",
     "Older PDF files are rechecked once for opening-page declarations without losing reading progress or notes",

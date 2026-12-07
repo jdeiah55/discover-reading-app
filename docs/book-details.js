@@ -13,7 +13,7 @@
  const ordinal={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10};
  function seriesClaims(record){
   const results=[],text=String(record.description||'');
-  const patterns=[/\b(?:book|volume)\s+(\d+(?:\.\d+)?)\s+(?:in|of)\s+(?:the\s+)?([A-Z][A-Za-z0-9'’:& -]{2,70}?)\s+(series|duet|trilogy)\b/gi,/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+(?:book|novel|installment|instalment)\s+(?:in|of)\s+(?:the\s+)?([A-Z][A-Za-z0-9'’:& -]{2,70}?)\s+(series|duet|trilogy)\b/gi];
+  const patterns=[/\b(?:book|volume)\s+(\d+(?:\.\d+)?)\s+(?:in|of)\s+(?:the\s+)?([A-Z][A-Za-z0-9'’:& -]{2,70}?)\s+(series|duet|trilogy)\b/gi,/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+(?:(?:pulse[- ]pounding|thrilling|gripping|bestselling|acclaimed|exciting)\s+){0,2}(?:book|novel|installment|instalment)\s+(?:in|of)\s+(?:the\s+)?([A-Z][A-Za-z0-9'’:& -]{2,70}?)\s+(series|duet|trilogy)\b/gi];
   for(const pattern of patterns)for(const m of text.matchAll(pattern)){if(!/^[A-Z]/.test(m[2])||/\b(?:not|no|maybe|supposed)\b/i.test(text.slice(Math.max(0,m.index-24),m.index+m[0].length)))continue;const position=ordinal[m[1].toLowerCase()]||Number(m[1]);if(!Number.isFinite(position)||position<0||position>1000)continue;const name=m[2].trim()+(m[3].toLowerCase()==='series'?'':' '+m[3][0].toUpperCase()+m[3].slice(1).toLowerCase());results.push([name,position,Number.isInteger(position)&&position>=1?'main':'unknown',safe(record.source),m[0].slice(0,180)]);}
   return results.slice(0,4);
  }
