@@ -28,7 +28,7 @@ class Manager:
     def config(self):
         try:
             config = self.credentials()
-            return {'googleBooks': bool(config.get('booksKey')), 'gemini': bool(config.get('geminiKey') and config.get('model')), 'batchSize': 5}
+            return {'googleBooks': bool(config.get('booksKey')), 'gemini': bool(config.get('geminiKey') and config.get('model')), 'batchSize': 5, 'isbnLookup':True}
         except Exception:
             raise JobError('Saved keys could not be opened. Run API setup again.') from None
 
@@ -78,7 +78,10 @@ class Manager:
             if identity in seen:
                 continue
             seen.add(identity)
-            items.append({'title': title.strip(), 'author': author.strip(), 'state': 'pending', 'report': None})
+            isbn = re.sub(r'[\s-]', '', str(book.get('isbn') or '')).upper()
+            if isbn and not re.fullmatch(r'(?:\d{9}[\dX]|\d{13})', isbn):
+                raise JobError('Invalid ISBN identifier.')
+            items.append({'title': title.strip(), 'author': author.strip(), 'isbn':isbn, 'state': 'pending', 'report': None})
         with self.lock:
             if automatic and assignment:
                 requested=[(i['title'],i['author']) for i in items]
@@ -142,7 +145,9 @@ class Manager:
                     item['state'] = 'running'
                     self._save(job)
                 try:
-                    report = client.lookup(item['title'], item['author'],cached_open_library=True) if job.get('cachedOpenLibrary') else client.lookup(item['title'], item['author'])
+                    lookup_options = {'cached_open_library':True} if job.get('cachedOpenLibrary') else {}
+                    if item.get('isbn'):lookup_options['isbn']=item['isbn']
+                    report = client.lookup(item['title'], item['author'], **lookup_options)
                     provider_messages=' '.join(report.get('providers',{}).values()).lower()
                     provider_blocked=any(term in provider_messages for term in ('quota reached','access denied','key not accepted'))
                     if not provider_blocked and not any(v=='responded' for v in report.get('providers',{}).values()):raise RuntimeError('Providers unavailable')
