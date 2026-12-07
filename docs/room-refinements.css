@@ -69,3 +69,9 @@ body[data-app-route=home][data-home-motif=none] #room-scene{display:none;}
 .room-other-reading-list{display:grid;gap:14px;margin-top:16px;}
 body[data-app-route=home][data-home-vibe=default]{--home-base:var(--home-cover-base,#0a2116);--home-glow:var(--home-cover-glow,#8c733348);}
 @media(max-width:700px){.room-reading-card{flex-wrap:wrap;}.room-reading-card>div:not(.room-cover):not(.room-reading-actions){flex:1;min-width:130px;}.room-reading-actions{flex-direction:row;justify-content:flex-end;width:100%;}.room-reading-actions a,.room-reading-actions button{font-size:12px;}.room-reading-card small{margin-bottom:0;}.room-other-reading{padding:12px;}}
+
+/* Keep each path's description and selection count visible. */
+#screen-discover #shelves .banner-subtitle{display:block;font:14px/1.4 Arial,sans-serif;color:#d2d3bf;margin-top:9px;max-width:65ch;white-space:normal;}
+#screen-discover #shelves .path-availability{display:block;font:12px/1.35 Arial,sans-serif;margin-top:8px;}
+#screen-discover #shelves .theme-banner>summary,#screen-discover #shelves .theme-banner:not([open])>summary{height:auto;min-height:190px;}
+@media(max-width:700px){#screen-discover #shelves .theme-banner>summary,#screen-discover #shelves .theme-banner:not([open])>summary{height:auto;min-height:220px;}#screen-discover #shelves .banner-subtitle{font-size:12px;line-height:1.35;}#screen-discover #shelves .path-availability{font-size:11px;}#screen-discover #shelves .banner-copy{max-width:48%;padding-right:14px;}}
