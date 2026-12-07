@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "Eight collapsed and expanded path banners preserve proportional artwork and contained text at 1900px",
+    "Eight collapsed and expanded path banners preserve proportional artwork and contained text at 1440px",
+    "Eight collapsed and expanded path banners preserve proportional artwork and contained text at 390px"
+  ],
+  "errors": [],
+  "scope": "CSS artwork sizing, expanded/collapsed states and responsive geometry; synthetic list only."
+}

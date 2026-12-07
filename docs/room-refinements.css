@@ -13,8 +13,8 @@ body[data-home-vibe=romantic]{--home-base:#32222d!important;--home-glow:#bc87945
 .room-hero.book-inspired:before{content:attr(data-motif-symbol);position:absolute;right:31%;top:18%;font:90px/1 Georgia,serif;color:#d1ad6555;}
 /* All eight paths use the same illustration-left / live-text-right layout. */
 #screen-discover #shelves .theme-banner>summary{padding:20px 28px;min-height:145px;}
-#screen-discover #shelves .theme-banner>summary:before{opacity:1;background-size:100% 100%;background-position:center;}
-#screen-discover #shelves .banner-copy{margin-left:51%;max-width:42%;position:relative;z-index:1;}
+#screen-discover #shelves .theme-banner>summary:before{opacity:1;width:min(48%,270px);right:auto;background-size:auto 100%;background-position:left center;background-repeat:no-repeat;mask-image:linear-gradient(to right,#000 78%,transparent 100%);}
+#screen-discover #shelves .banner-copy{margin-left:min(51%,300px);max-width:none;flex:1;min-width:0;position:relative;z-index:1;padding-right:20px;}
 #screen-discover #shelves .banner-copy h3{font-size:clamp(23px,1.9vw,31px);line-height:1.1;}
 #screen-discover #shelves .banner-end{z-index:2;}
 #screen-discover .theme-for-you>summary:before{background-image:url('path-general-v2.png');}
