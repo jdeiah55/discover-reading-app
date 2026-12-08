@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "Three-line ranges exclude intermediate full-width element boxes; only selected text fragments are painted",
+    "Desktop and 390px layouts; Unicode before the quotation does not shift anchors",
+    "Unique saved quotations re-anchor; repeated quotations are not guessed",
+    "Selection preview follows the same geometry used by saved marks and clears on deselection/navigation",
+    "Reported real PDF page checked privately at mobile DPR3: multiline chosen passage and deliberately misplaced legacy rectangle display at the quotation",
+    "Native mouse selection, highlight colours, sticky notes and repeated page turns pass"
+  ],
+  "scope": "Synthetic browser regressions plus private isolated rendering of the supplied PDF; book bytes and extracted text are not published or sent to providers. Native Android selection handles were not reproduced by headless long-press emulation and still require device review.",
+  "errors": []
+}

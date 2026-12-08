@@ -27,3 +27,8 @@ a[ref=epubjs-mk][data-colour=rose]{--note-pin:#f5ccd4;}a[ref=epubjs-mk][data-col
 @media(max-width:700px){#selection-tools{font-size:11px;gap:6px;}#selection-tools button{padding:6px;}#sticky-note-dialog{padding:25px 20px;}}
 
 #selection-label{max-width:100%;overflow-wrap:anywhere;flex-basis:100%;}
+
+/* Paint glyph fragments consistently; native Android handles remain available. */
+.pdf-page .textLayer ::selection{background:transparent!important;}
+.pdf-selection-preview{position:absolute;inset:0;z-index:5;pointer-events:none;}
+.pdf-selection-preview i{position:absolute;background:#8cb8ef85;pointer-events:none;}
