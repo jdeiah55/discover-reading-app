@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "PDF offer only at last page; reaching end does not mark finished",
+    "Keep reading dismisses for this opening; reopened unfinished file offers again",
+    "390px immersive viewport keeps completion actions visible",
+    "Storage failure keeps offer and error visible; successful retry preserves layout and unrelated books",
+    "Finished status survives reopening and suppresses repeated offers",
+    "EPUB last-section start is not treated as end; scrolling to true end offers completion"
+  ],
+  "errors": [],
+  "scope": "Isolated synthetic PDF and EPUB. No user files or provider calls; physical phone behaviour remains unverified."
+}
