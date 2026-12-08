@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "scope": "Isolated synthetic books; native mouse and Chromium touch emulation. Physical Android tablet selection handles and gesture feel still require device review. No actual user data or provider calls.",
+  "checks": [
+    "Homepage reading-path shortcut removed",
+    "Short native PDF mouse selection follows glyph positions; selection controls do not move the page",
+    "Highlight colour native control is not cancelled; chosen colour is stored and rendered",
+    "Passage note icon anchored to selected rectangle, sticky opens, no paper selector inside sticky",
+    "Reading-notes recolouring persists across page turns",
+    "Repeated forward/back cycles keep one page, page number and visible content consistent",
+    "Gesture cancellation returns to same page; active turns guarded against overlap; stale resize callbacks ignored",
+    "Entry-only removal keeps copies/notes and prevents automatic re-add; Undo restores entry",
+    "Selected-copy and combined removal preserve unrelated books and annotations",
+    "Failed library write aborts file deletion; cancellation and mobile dialog verified"
+  ],
+  "errors": []
+}

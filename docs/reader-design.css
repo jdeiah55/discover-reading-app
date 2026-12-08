@@ -92,3 +92,15 @@ body.reader-focus #reader-view #reading-stage:has(.book-pages) {display:flex;ali
 #reader-completion button{font-size:14px;padding:9px 14px;}
 #reader-completion #completion-error:empty{display:none;}
 #reader-completion #completion-error{color:#ffd6bd;}
+
+/* Selection controls overlay rather than reflow the paper while handles move. */
+#selection-tools,body.reader-focus #selection-tools{position:fixed;top:auto;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:70;margin:0;width:max-content;max-width:calc(100vw - 24px);}
+#selection-tools select{pointer-events:auto;touch-action:manipulation;}
+#selection-tools #selection-label{max-width:360px;max-height:2.8em;overflow:hidden;}
+.page-reverse,.page-reverse *{pointer-events:none!important;user-select:none!important;}
+.book-pages.is-turning .textLayer{pointer-events:none;user-select:none;}
+.page-drag-edge{touch-action:none;user-select:none;}
+.pdf-page .textLayer{touch-action:pan-y;}
+@media(max-width:700px){#selection-tools #selection-label{flex-basis:100%;max-width:100%;}#selection-tools button{padding:9px 12px;}}
+
+.book-pages.is-turning .textLayer *{user-select:none!important;}
