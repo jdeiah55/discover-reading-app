@@ -8,8 +8,8 @@ Discover brings book discovery, a personal bookshelf, and PDF/EPUB reading into 
 
 | Mode | Link | What opens |
 |---|---|---|
-| **Personal mode** | [Start your own library](https://jdeiah55.github.io/discover-reading-room/?v=reading-room-20261207) | An empty personal space on first use; your additions are remembered afterward. |
-| **Demonstration mode** | [Explore the sample collection](https://jdeiah55.github.io/discover-reading-room/?demo=1&v=reading-app-20261206) | A separate collection of 116 entries representing 115 distinct stories. Suitable for assessment without preparing an import. |
+| **Personal mode** | [Start your own library](https://jdeiah55.github.io/discover-reading-app/?v=reading-room-20261207) | An empty personal space on first use; your additions are remembered afterward. |
+| **Demonstration mode** | [Explore the sample collection](https://jdeiah55.github.io/discover-reading-app/?demo=1&v=reading-app-20261206) | A separate collection of 116 entries representing 115 distinct stories. Suitable for assessment without preparing an import. |
 
 Personal and demonstration modes have separate libraries, preferences, feedback, saved books and enrichment progress. Switching modes does not replace the other collection. These spaces are local to each browser; they are not accounts synchronized between devices.
 
@@ -29,7 +29,7 @@ Each app section has a distinct, restrained atmosphere within Discover’s emera
 
 ## The Reading Room
 
-[Open the PDF and EPUB reader](https://jdeiah55.github.io/discover-reading-room/reader.html?v=reading-room-20261207)
+[Open the PDF and EPUB reader](https://jdeiah55.github.io/discover-reading-app/reader.html?v=reading-room-20261207)
 
 Import multiple PDF and EPUB files together using the file chooser or drag-and-drop. Startup, storage and per-file import failures are displayed instead of leaving an inactive upload area. Imports show progress, detect duplicate file contents, and continue past unsupported files.
 
@@ -169,3 +169,8 @@ Book records retain source references. Visual jackets are AI-generated concept a
 ## Next steps
 
 Priorities are stronger source coverage, reader evaluation of explanations, comparative matching tests and durable server processing. Interpretation remains bounded and no reader satisfaction study has been conducted. The system supports a selection; the reader makes the decision.
+
+
+## Deployment separation
+
+This repository publishes the current reading app. The Introduction to AI midterm is preserved separately at [its original website](https://jdeiah55.github.io/discover-reading-room/). Run `prepare.py` here to prepare current app releases. Both sites use the existing metadata service; uploaded reading files remain in browser storage.

@@ -1,6 +1,6 @@
 # Assessment walkthrough
 
-1. Open https://jdeiah55.github.io/discover-reading-room/ and choose **Try a demonstration library**, or open https://jdeiah55.github.io/discover-reading-room/?demo=1 directly. New visitors otherwise start empty; the demo never overwrites a saved library. No downloads or API setup are needed for the main demonstration.
+1. Open https://jdeiah55.github.io/discover-reading-app/ and choose **Try a demonstration library**, or open https://jdeiah55.github.io/discover-reading-app/?demo=1 directly. New visitors otherwise start empty; the demo never overwrites a saved library. No downloads or API setup are needed for the main demonstration.
 2. Under **Describe the feeling**, enter:
 
    > I want to be immersed in a dystopian world where everyone is fighting to survive, but the heroine has magic powers that no one knows about, except for a secret society that sent an assassin to kill her, but they fall in love instead.
