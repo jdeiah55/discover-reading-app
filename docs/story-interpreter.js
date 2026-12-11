@@ -7,10 +7,15 @@
  const phraseGroups=[
   ['cozy','cosy','comforting'],['heartwarming','heart warming','feel good'],
   ['hopeful','uplifting','optimistic'],['reflective','introspective','contemplative','thought provoking'],
-  ['witty','humorous','funny'],['dark humor','dark humour','black humor','black humour'],
+  ['witty','humorous','funny'],['sarcastic','sarcastically funny','sarcastic humor','sarcastic humour'],['dark humor','dark humour','black humor','black humour'],
   ['enemies to lovers','enemies become lovers'],['friends to lovers','friends become lovers'],
   ['fake dating','pretend dating','pretend relationship'],['second chance','second chance romance','rekindled romance'],
   ['hidden identity','secret identity'],['organized crime','organised crime'],
+  ['protective hero','protective heroes'],['possessive hero','possessive heroes'],
+  ['doctor','physician','medical doctor'],['age gap','age difference'],
+  ['psychiatric institute','psychiatric hospital','psychiatric facility'],
+  ['war academy','military academy'],['multi partner','multiple partners'],
+  ['forced proximity','stuck together','forced together'],
   ['duet','duology','two book series'],['trilogy','three book series'],
   ['standalone','stand alone','stand alone novel']
  ];

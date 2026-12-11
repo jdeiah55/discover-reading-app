@@ -1,0 +1,325 @@
+{
+  "identities": [
+    {
+      "title": "Bratva Knight",
+      "author": "T J Maguire"
+    },
+    {
+      "title": "A Bloody Kingdom",
+      "author": "J.J. McAvoy"
+    },
+    {
+      "title": "Breaker (The Unmasked Series Book 3)",
+      "author": "Fanny Lee Savage"
+    },
+    {
+      "title": "Breaking Rosalind",
+      "author": "Gigi Styx"
+    },
+    {
+      "title": "A Faint Cold Fear",
+      "author": "Karin Slaughter"
+    },
+    {
+      "title": "Blackwood Institute: The Complete Trilogy",
+      "author": "Rose, J"
+    },
+    {
+      "title": "Blood of Hercules (Villains of Lore Book 1)",
+      "author": "Jasmine Mas"
+    },
+    {
+      "title": "BREN : Secrets and Lies Series Book 4",
+      "author": "BJ Alpha"
+    },
+    {
+      "title": "Bratva Prince (Bratva Series Book 2)",
+      "author": "T J Maguire"
+    },
+    {
+      "title": "24690",
+      "author": "A. A. Dark & Alaska Angelini"
+    }
+  ],
+  "cases": [
+    {
+      "query": "dark, assassin",
+      "expected": [
+        "Breaking Rosalind"
+      ],
+      "absent": []
+    },
+    {
+      "query": "a dark romance with a girl who is an assassin",
+      "expected": [
+        "Breaking Rosalind"
+      ],
+      "absent": []
+    },
+    {
+      "query": "a dark romance with a lady who is an assassin",
+      "expected": [
+        "Breaking Rosalind"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark, psychiatric institute",
+      "expected": [
+        "Blackwood Institute: The Complete Trilogy"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark, psychiatric hospital",
+      "expected": [
+        "Blackwood Institute: The Complete Trilogy"
+      ],
+      "absent": []
+    },
+    {
+      "query": "mysterious, small town, doctor",
+      "expected": [
+        "A Faint Cold Fear"
+      ],
+      "absent": []
+    },
+    {
+      "query": "mysterious, small town, physician",
+      "expected": [
+        "A Faint Cold Fear"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark romance, second chance",
+      "expected": [
+        "Bratva Knight"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark romance, rekindled romance",
+      "expected": [
+        "Bratva Knight"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark romance, another chance at love",
+      "expected": [
+        "Bratva Knight"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark, age gap",
+      "expected": [
+        "BREN"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark, age difference",
+      "expected": [
+        "BREN"
+      ],
+      "absent": []
+    },
+    {
+      "query": "fantasy, war academy, professor",
+      "expected": [
+        "Blood of Hercules"
+      ],
+      "absent": []
+    },
+    {
+      "query": "fantasy, military academy, professor",
+      "expected": [
+        "Blood of Hercules"
+      ],
+      "absent": []
+    },
+    {
+      "query": "fantasy with professors",
+      "expected": [
+        "Blood of Hercules"
+      ],
+      "absent": []
+    },
+    {
+      "query": "funny, fantasy",
+      "expected": [
+        "Blood of Hercules"
+      ],
+      "absent": []
+    },
+    {
+      "query": "sarcastic, fantasy",
+      "expected": [
+        "Blood of Hercules"
+      ],
+      "absent": []
+    },
+    {
+      "query": "girl is the crime boss",
+      "expected": [
+        "Bratva Prince"
+      ],
+      "absent": []
+    },
+    {
+      "query": "lady is the mafia boss",
+      "expected": [
+        "Bratva Prince"
+      ],
+      "absent": []
+    },
+    {
+      "query": "female cartel boss",
+      "expected": [
+        "Bratva Prince"
+      ],
+      "absent": []
+    },
+    {
+      "query": "a dark romance with a woman who runs a cartel",
+      "expected": [
+        "Bratva Prince"
+      ],
+      "absent": []
+    },
+    {
+      "query": "horror, underground fortress",
+      "expected": [
+        "24690"
+      ],
+      "absent": []
+    },
+    {
+      "query": "horror, without dark romance",
+      "expected": [
+        "24690"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark romance, without age gap",
+      "expected": [],
+      "absent": [
+        "BREN"
+      ]
+    },
+    {
+      "query": "dark, why choose, M/M",
+      "expected": [
+        "Blackwood Institute: The Complete Trilogy",
+        "Breaker"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark, multiple partners",
+      "expected": [
+        "Blackwood Institute: The Complete Trilogy",
+        "Breaker"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark, masked men",
+      "expected": [
+        "Breaker"
+      ],
+      "absent": []
+    },
+    {
+      "query": "cozy, small town",
+      "expected": [],
+      "absent": []
+    },
+    {
+      "query": "fantasy, college",
+      "expected": [],
+      "absent": []
+    },
+    {
+      "query": "dark, boarding school",
+      "expected": [],
+      "absent": []
+    },
+    {
+      "query": "romance, age gap, M/F",
+      "expected": [
+        "BREN"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark, stuck together",
+      "expected": [
+        "Breaking Rosalind",
+        "Bratva Prince",
+        "Blackwood Institute: The Complete Trilogy"
+      ],
+      "absent": []
+    },
+    {
+      "query": "horror, not romance",
+      "expected": [],
+      "absent": []
+    },
+    {
+      "query": "fantasy, heroine hiding magical powers",
+      "expected": [],
+      "absent": []
+    },
+    {
+      "query": "girl is a serial killer",
+      "expected": [],
+      "absent": []
+    },
+    {
+      "query": "tense, mafia boss",
+      "expected": [
+        "A Bloody Kingdom"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark, possessive hero",
+      "expected": [
+        "BREN",
+        "Blood of Hercules"
+      ],
+      "absent": []
+    },
+    {
+      "query": "mysterious, doctor, no mafia",
+      "expected": [],
+      "absent": [
+        "BREN",
+        "Bratva Prince",
+        "Bratva Knight",
+        "Breaker",
+        "A Bloody Kingdom"
+      ]
+    },
+    {
+      "query": "dark, protective hero",
+      "expected": [
+        "Bratva Knight",
+        "Blackwood Institute: The Complete Trilogy"
+      ],
+      "absent": []
+    },
+    {
+      "query": "dark, protective heroes",
+      "expected": [
+        "Bratva Knight",
+        "Blackwood Institute: The Complete Trilogy"
+      ],
+      "absent": []
+    }
+  ]
+}

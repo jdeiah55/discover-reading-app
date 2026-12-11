@@ -190,3 +190,10 @@ The isolated [discovery audit](qa/discovery-audit.json) records automated checks
 
 
 Filter details use supported book classifications across import formats. Explicit classification phrases can supply related search impressions (for example, Dark romance supplies a Dark mood), with interpretation provenance and reader corrections preserved. Matching catalogue descriptions are also checked for literal role, setting, trope and relationship statements even when the AI returns no suggestions. Negated claims, comparison copy and unmatched identities are excluded. Missing roles or relationship configurations are not guessed from a genre.
+
+
+## Evidence and reading requests
+
+Work-specific source reviews supply classifications and selected premise connections for the reviewed books. Mood impressions remain separate from plot facts. Phrase equivalents cover medical roles, academy and psychiatric settings, relationship wording and role plurals. Specific meanings remain distinct: broad humour does not establish sarcasm, and an assassin is not automatically a serial killer.
+
+A book-specific source statement excluding a classification can support that exclusion in either search route. Missing tags still do not prove absence, and reader corrections take precedence. The [reading discovery review](qa/reading-discovery-review.json) records controlled test coverage and limits; the public test fixture contains book identities and expected requests, not uploaded books or private passages.

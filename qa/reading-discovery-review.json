@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-11",
+  "scope": "Ten source-reviewed public works and controlled requests. Private-file verification was performed locally; no private book files or passages are published.",
+  "beforeCoverage": {
+    "moods": 7,
+    "atmospheres": 2,
+    "tropes": 3,
+    "dynamics": 2,
+    "relationships": 3
+  },
+  "afterCoverage": {
+    "moods": 10,
+    "atmospheres": 5,
+    "tropes": 10,
+    "dynamics": 10,
+    "relationships": 7
+  },
+  "controlledRequests": {
+    "beforePassed": 10,
+    "afterPassed": 40,
+    "total": 40
+  },
+  "nodeTests": 117,
+  "originalPdfRequests": 40,
+  "originalPdfUiChecks": 11,
+  "originalsUnchanged": true,
+  "limits": [
+    "Selected work-specific metadata review, not a novel-wide or content-safety audit.",
+    "Moods are reading impressions; unknown settings and relationship details remain unknown.",
+    "Controlled expected requests are not a reader satisfaction or general accuracy study.",
+    "Physical Android reader gestures and selection were not part of this metadata stage."
+  ]
+}
