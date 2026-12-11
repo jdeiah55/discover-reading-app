@@ -187,3 +187,6 @@ PDF imports inspect document information, XMP metadata and bounded opening-page 
 With **Ready to read now** enabled, both Describe the feeling and Curate my read use books linked to uploaded PDF/EPUB files. Filter choices, author suggestions, taste ingredients, reading paths, partial matches and Fate follow that availability scope. Disabling the option restores the complete imported library. Background metadata updates preserve the active search.
 
 The isolated [discovery audit](qa/discovery-audit.json) records automated checks and their limits. Metadata coverage is distinct from extraction correctness; a file or list may contain no evidence for moods, tropes or relationships.
+
+
+Filter details use supported book classifications across import formats. Explicit classification phrases can supply related search impressions (for example, Dark romance supplies a Dark mood), with interpretation provenance and reader corrections preserved. Matching catalogue descriptions are also checked for literal role, setting, trope and relationship statements even when the AI returns no suggestions. Negated claims, comparison copy and unmatched identities are excluded. Missing roles or relationship configurations are not guessed from a genre.

@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-11T14:54:27.350Z",
+  "passed": true,
+  "results": [
+    {
+      "name": "All craving categories populate from uploaded books and both search routes use them",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Matched catalogue descriptions populate missing roles, settings, tropes and relationships with no AI suggestions",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Negation, comparison copy and wrong-author descriptions cannot fill filters",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "scope": "Isolated synthetic files and public reviewed book identities. No private browser data or real API requests.",
+  "nodeTests": 73
+}
