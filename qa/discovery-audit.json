@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "scope": "Current reading app only; isolated synthetic browser data; private originals retained locally.",
+  "nodeTests": 68,
+  "browserGroups": {
+    "deepMetadataAudit": 5,
+    "readyAvailabilityLifecycle": 7,
+    "pdfRigour": 5,
+    "epubIdentifiers": 5,
+    "fullBackup": 11
+  },
+  "fixed": [
+    "Comma-separated CSV classifications are split into individual supported labels.",
+    "CSV ISBN, explicit series/position and list page counts survive import and backup.",
+    "PDF XMP identity and classifications use the bundled PDF reader metadata interface.",
+    "Canonical display aliases preserve original attachment identity.",
+    "Background file metadata refresh preserves applied searches.",
+    "Ready-only taste choices are restricted to uploaded files.",
+    "Conflicting list series declarations remain visible after source reconciliation."
+  ],
+  "limits": [
+    "No original EPUBs were supplied; EPUB verification used controlled fixtures.",
+    "Catalogue availability does not guarantee identity matches or usable mood/trope evidence.",
+    "No novel-wide semantic understanding or OCR is claimed.",
+    "Physical Android selection handles were not verified in this audit."
+  ]
+}

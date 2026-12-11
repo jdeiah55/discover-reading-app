@@ -1,4 +1,4 @@
-import {readerFiles,openReaderDatabase,readerScope,readerStorage,identity} from './reader-links.js?v=app-2';
+import {readerFiles,openReaderDatabase,readerScope,readerStorage,identity} from './reader-links.js?v=app-3';
 const MB=1024*1024,MAX=512*MB,store=readerStorage(),$=id=>document.getElementById(id);
 const extras=['reading-room-theme','discover-ready-now-v1','reading-room-annotation-colour'];
 const text=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n;};

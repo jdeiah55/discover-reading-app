@@ -1,4 +1,4 @@
-import {readerFiles,linkedTo,roomUrl,readerStorage} from './reader-links.js?v=app-2';
+import {readerFiles,linkedTo,roomUrl,readerStorage} from './reader-links.js?v=app-3';
 const $=id=>document.getElementById(id),storage=readerStorage();
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(text,fn,cls='outline-button')=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b;};

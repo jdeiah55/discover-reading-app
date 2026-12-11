@@ -17,7 +17,7 @@ test('opening-page declarations supply labels, numbered series and checksum-vali
 Genres: Fantasy; Dark romance
 Tropes: Slow burn
 Book 2 of the Amber Trilogy
-ISBN: 9780306406157`,'An assassin walks through a castle.']});assert.ok(r.tags.genres.includes('Fantasy'));assert.ok(r.tags.genres.includes('Dark romance'));assert.ok(r.tags.tropes.includes('Slow burn'));assert.equal(r.tags.dynamics.length,0);assert.equal(r.series.position,2);assert.equal(r.series.type,'Trilogy');assert.equal(r.isbns[0],'9780306406157');assert.ok(!c.FileMetadata.validISBN('9780306406158'));assert.equal(r.extractionVersion,4);});
+ISBN: 9780306406157`,'An assassin walks through a castle.']});assert.ok(r.tags.genres.includes('Fantasy'));assert.ok(r.tags.genres.includes('Dark romance'));assert.ok(r.tags.tropes.includes('Slow burn'));assert.equal(r.tags.dynamics.length,0);assert.equal(r.series.position,2);assert.equal(r.series.type,'Trilogy');assert.equal(r.isbns[0],'9780306406157');assert.ok(!c.FileMetadata.validISBN('9780306406158'));assert.equal(r.extractionVersion,5);});
 test('opening-page advertisements are not assigned to this book',()=>{const c=app(),r=c.FileMetadata.collect({filename:'ads.pdf',frontMatter:[`Also by This Writer
 Genres: Horror
 Series: Other Series, Book 3`]});assert.equal(r.tags.genres.length,0);assert.equal(r.series,null);});

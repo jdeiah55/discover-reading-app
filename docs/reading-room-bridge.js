@@ -1,4 +1,4 @@
-import {identity,linkedTo,libraryEntries,readerFiles,connectStoredFile,readerStorage,requestsKey,roomUrl} from './reader-links.js?v=app-2';
+import {identity,linkedTo,libraryEntries,readerFiles,connectStoredFile,readerStorage,requestsKey,roomUrl} from './reader-links.js?v=app-3';
 const $=id=>document.getElementById(id),urls=new Map();let files=[],generation=0,scheduled=false;
 function node(tag,text,className){const value=document.createElement(tag);if(text!==undefined)value.textContent=text;if(className)value.className=className;return value;}
 function attachments(id){const entry=PersonalLibrary.entry(id);return entry?files.filter(file=>linkedTo(file,entry)).sort((a,b)=>b.modified-a.modified):[];}

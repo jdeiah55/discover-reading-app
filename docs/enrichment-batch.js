@@ -36,7 +36,7 @@
  const findBook=item=>PersonalLibrary.books.find(b=>[b.title,b.rawTitle,PersonalLibrary.entry(b.id)?.title,...(b.aliases||[])].filter(Boolean).some(title=>identity({title,author:b.author})===identity(item)));
  const itemKey=item=>saved.itemKeys[job?.id]?.[identity(item)]||(findBook(item)?identity(findBook(item)):identity(item));
  function hasAutomatic(assignment,id=null){return PersonalLibrary.books.some(b=>(!id||b.id===id)&&(b.automaticMetadata||[]).some(c=>c.assignment===assignment));}
- const bookISBN=b=>(b.fileMetadata||[]).flatMap(r=>r.isbns||[])[0]||'';
+ const bookISBN=b=>[...(b.fileMetadata||[]).flatMap(r=>r.isbns||[]),...(b.importedISBNs||[])][0]||'';
  const eligible=b=>!saved.autoDone.includes(identity(b))||b.metadataDetailsVersion<BookDetails.VERSION||Boolean(bookISBN(b)&&saved.isbnDone[identity(b)]!==bookISBN(b));
  function buttons(){
   const active=job&&['running','pausing'].includes(job.state),q=saved.queue,pending=q?.remaining.length>0,hasNew=PersonalLibrary.books.some(eligible);

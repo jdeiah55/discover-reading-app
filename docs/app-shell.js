@@ -1,6 +1,6 @@
 import './book-removal.js?v=removal-1';
 import {buildGroundedShelf} from './shelf-layout.js?v=grounded-1';
-import {readerFiles,linkedTo,roomUrl,readerStorage} from './reader-links.js?v=app-2';
+import {readerFiles,linkedTo,roomUrl,readerStorage} from './reader-links.js?v=app-3';
 const $=id=>document.getElementById(id),store=readerStorage(),KEY='discover-room-layout-v1';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(text,fn,cls='outline-button')=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b;};

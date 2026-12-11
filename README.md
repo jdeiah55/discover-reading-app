@@ -176,3 +176,14 @@ Priorities are stronger source coverage, reader evaluation of explanations, comp
 ## Deployment separation
 
 This repository publishes the current reading app. The Introduction to AI midterm is preserved separately at [its original website](https://jdeiah55.github.io/discover-reading-room/). Run `prepare.py` here to prepare current app releases. Both sites use the existing metadata service; uploaded reading files remain in browser storage.
+
+
+## Library metadata and ready-to-read discovery
+
+CSV imports accept Title and Author, optional ISBN/ISBN13, Pages, Series and Series Position, and classification columns. Quoted CSV values can contain comma-, semicolon- or pipe-separated labels. Reimporting a duplicate fills missing details while preserving existing classifications and book IDs. List-supplied page counts and series declarations are identified separately from independently supported records. Conflicting series declarations are retained for review.
+
+PDF imports inspect document information, XMP metadata and bounded opening-page declarations. EPUB imports inspect package subjects, identifiers and explicit series metadata. Files without usable metadata can still be read; unknown story details remain unknown. Online catalogue results require matching book identity before supported classifications are applied. ISBNs improve lookup but do not guarantee catalogue coverage.
+
+With **Ready to read now** enabled, both Describe the feeling and Curate my read use books linked to uploaded PDF/EPUB files. Filter choices, author suggestions, taste ingredients, reading paths, partial matches and Fate follow that availability scope. Disabling the option restores the complete imported library. Background metadata updates preserve the active search.
+
+The isolated [discovery audit](qa/discovery-audit.json) records automated checks and their limits. Metadata coverage is distinct from extraction correctness; a file or list may contain no evidence for moods, tropes or relationships.
