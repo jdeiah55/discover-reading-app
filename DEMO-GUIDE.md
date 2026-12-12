@@ -1,13 +1,45 @@
-# Assessment walkthrough
+# Discover walkthrough
 
-1. Open https://jdeiah55.github.io/discover-reading-app/ and choose **Try a demonstration library**, or open https://jdeiah55.github.io/discover-reading-app/?demo=1 directly. New visitors otherwise start empty; the demo never overwrites a saved library. No downloads or API setup are needed for the main demonstration.
-2. Under **Describe the feeling**, enter:
+## Choose a starting point
 
-   > I want to be immersed in a dystopian world where everyone is fighting to survive, but the heroine has magic powers that no one knows about, except for a secret society that sent an assassin to kill her, but they fall in love instead.
+- [Personal reading room](https://jdeiah55.github.io/discover-reading-app/): a new browser starts empty; existing additions are remembered.
+- [Sample collection](https://jdeiah55.github.io/discover-reading-app/?demo=1): explore the supplied list without an import. Personal and demonstration collections are separate.
 
-3. Inspect a partial alternative's supported and unresolved conditions. Unresolved does not mean absent.
-4. Start a **separate** structured search. Clear filters; select Mood **Whimsical**, Atmosphere **Circus**, Genre **Fantasy**, Trope **Magical competition**, Author **Erin Morgenstern**. Leave other fields unrestricted. **The Night Circus** has supporting recorded attributes in the demo.
-5. Exclude that title from recommendations, then find it under **Explore your library**. Exclusion does not delete the entry. Restore eligibility if repeating the demonstration.
-6. Imported and newly added books start enrichment automatically. Open library management, then **Give your books a little more detail** to inspect progress, pause, resume, turn automatic updates off or undo assignments. Enrichment uses a separate free-host service and shared provider quota, so it may need time to wake up or pause at a limit. A completed lookup can return no new automatic labels if suggestions lack sufficient support or duplicate existing information.
+The sample list does not include downloadable book files. Reading and **Ready to read now** require PDF/EPUB files added in the same browser and mode. An attached copy indicates availability, not completion.
 
-Changes affect only the visitor's browser. Back up an existing personal collection before replacing it. The import accepts book-list CSVs, not full book PDFs.
+## Discovery without preparing files
+
+1. In the sample collection, open **Find a book → Curate my read**. Turn **Ready to read now** off and clear previous filters.
+2. Choose Mood **Whimsical**, Atmosphere **Circus**, Genre **Fantasy**, Trope **Magical competition**, and Author **Erin Morgenstern**. Leave other fields unrestricted. Inspect **The Night Circus** and its matching explanation.
+3. Try a separate descriptive request and inspect supported versus unresolved conditions. Unknown details do not prove absence; partial alternatives are not complete matches.
+4. Explore the Library's list and bookshelf views. Known series groups can show source-listed missing members; viewing them does not add books or files.
+
+## Connected discovery and reading
+
+1. Prefer a separate demonstration browser profile. Back up an existing collection before changing its setup.
+2. Use **Add books** to upload your own PDF/EPUB files or import a CSV/TSV/TXT list. Use files you are permitted to demonstrate. Files with useful identities join the same discovery collection; ambiguous identities may need correction.
+3. Let metadata processing settle, then inspect a chosen book's actual labels in **Book options**. Sparse embedded metadata does not supply every story attribute. Scanned PDFs do not receive OCR.
+4. With **Ready to read now** on, use a request supported by an attached book's labels. For a prepared attached copy of **A Faint Cold Fear**, the reviewed example is `mysterious, physician`; the structured equivalent is Mood **Mysterious** and Character dynamic **Doctor**.
+5. Inspect the matching explanation, then open the attached result in the reader.
+6. Show an appearance setting, one short highlight, a note marker and its sticky note. PDF Book mode supports one-page edge dragging; EPUB uses reflowable pagination. Enter full screen and tap the reading surface to reveal controls.
+
+## Demonstrate availability explicitly
+
+For a controlled demonstration, import a clearly fictional list-only record with a mood absent from the attached books:
+
+```csv
+Title,Author,Moods
+Demo List-Only Book,Demonstration Fixture,Cozy
+```
+
+Do not attach a file to this entry. When Ready to read now is off, the record and its Cozy label can participate. When the switch is on, this record is excluded from results and does not supply filter choices. Other attached books could still supply Cozy, so verify the prepared collection before claiming that option must disappear. Full-library and ready-only filter drafts are separate; clear or check previous selections when switching scopes.
+
+Removing a file does not mean finishing a book, and excluding a recommendation does not delete its library entry. Do not demonstrate destructive removal on an unbacked-up personal collection.
+
+## Explain AI and data honestly
+
+Codex assisted development and testing. Optional Gemini extraction proposes classifications from source descriptions returned through the metadata workflow, which also uses Google Books and Open Library. The browser screens suggestions; the recommendation matcher uses explicit rules and weighted preferences. Scores are not probabilities of enjoyment.
+
+Uploaded book bytes and reader annotations stay in this browser. Online lookup uses public identity fields and source descriptions, not full uploaded books. Browser storage is not cross-device synchronization. Google Drive synchronization is deferred.
+
+Enrichment can take time or pause at provider limits. Prepare known labels before the demonstration; do not depend on an online batch finishing live. Keep a backup recording of the same workflow, and identify it as a recording if used.
