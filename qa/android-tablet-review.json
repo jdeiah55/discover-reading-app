@@ -20,5 +20,22 @@
     "Automated gestures on actual hardware do not establish subjective page-turn realism.",
     "Manual Android selection-handle adjustment across multiple lines and physical rotation were not verified in this run.",
     "These fixtures do not establish selection accuracy for every PDF font, scan or layout."
-  ]
+  ],
+  "actualBookFollowUp": {
+    "scope": "Private local copy of the PDF reported by the user; original file and production storage untouched. No book content included in this report.",
+    "passed": [
+      "ADB native long press and native end-handle drag extend selection across four PDF lines; preview remains confined to those lines",
+      "Android display rotated portrait to landscape while composing the selected-passage note; draft text, page, quotation and four anchor rectangles retained",
+      "Original locked-portrait display policy restored; saved note reopens at the correct page after reload",
+      "Current prepared app: ten original PDFs imported and linked; all ten have working discovery labels; no genre gaps or label-matching failures",
+      "Forty controlled natural-language requests and eleven discovery UI checks pass, including ready-only exclusion of a list-only book",
+      "Original PDF hashes unchanged; no JavaScript errors"
+    ],
+    "limits": [
+      "Actual-book discovery was tested locally with external API calls disabled; reviewed source metadata supplements sparse embedded labels.",
+      "End-handle drag was automated through Android native input; it is not a user study or proof of all selection gestures.",
+      "Display rotation was commanded on the actual tablet and the original policy restored; no sensor-driven hand-rotation claim.",
+      "No actual user EPUB was available for this follow-up; EPUB verification used the synthetic fixture."
+    ]
+  }
 }
