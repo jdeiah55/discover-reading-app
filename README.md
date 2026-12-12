@@ -200,3 +200,6 @@ A book-specific source statement excluding a classification can support that exc
 
 
 Passage notes retain their selected quotation, page or EPUB location while the editor is open, including across rotation and viewport changes. Page notes remain separate, and cancellation discards the unsaved draft. The [mobile reader checks](qa/mobile-reader-review.json) distinguish browser verification from physical Android testing.
+
+
+Background cover processing preserves shelf settings and reading statuses saved while the refresh is waiting. The [app-flow review](qa/app-flow-review.json) records the isolated backup, removal, grouping, shelf and completion checks, along with the remaining physical-device verification limits.

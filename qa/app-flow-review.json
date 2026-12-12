@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "scope": "Isolated synthetic PDF/EPUB books, temporary browser storage; no original user files modified.",
+  "nodeTestsPassed": 117,
+  "preparedSuitesPassed": [
+    "Navigation and personal/demo isolation",
+    "Full backup export/validation/restore/rollback",
+    "Book and file removal/cancellation/undo/rollback",
+    "Series order/grouping/missing-book rows and both discovery routes",
+    "PDF and EPUB completion prompts and persistence",
+    "Shelf structures/placement/decor/touch/overflow",
+    "Cover and decoration grounding"
+  ],
+  "fixed": "An asynchronous cover/hint refresh now rereads shelf layout changes made while it was waiting, preserving newer settings and reading status.",
+  "regression": "A controlled delayed cover decode preserves a newer ivory theme, finished book status and unrelated paused-book status.",
+  "physicalDeviceStatus": {
+    "textSelection": "User reported working",
+    "pageTurn": "Not confirmed",
+    "noteRotation": "Not confirmed on physical device; browser regression passes",
+    "fullscreen": "Not confirmed on physical device"
+  }
+}
