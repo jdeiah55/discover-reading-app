@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "scope": "Isolated synthetic PDF and EPUB; browser viewport/native Chromium touch checks, not a physical Android test.",
+  "fixed": "A note draft retains its selected passage, page/EPUB location and anchor through viewport rebuilding.",
+  "passed": [
+    "PDF selected-passage note survives phone rotation",
+    "Page-only note stays page-only at reduced viewport height",
+    "Cancelled notes are not saved",
+    "Selected note quote and rectangles persist after reopening",
+    "EPUB selected note retains quote and CFI after rotation",
+    "Existing PDF selection, colour and sticky-note controls",
+    "Existing EPUB ten-group reading and persistence suite",
+    "Existing seven-group native Chromium touch/fullscreen/page-turn suite",
+    "Desktop and phone selection fragment geometry"
+  ],
+  "physicalAndroidVerified": false,
+  "deviceConnection": "No authorized Android device connected during this review.",
+  "limits": [
+    "Native Android long-press selection handles and physical gesture feel still require on-device testing.",
+    "Reduced-height viewport is a layout test, not proof of the Android software keyboard behaviour."
+  ]
+}

@@ -197,3 +197,6 @@ Filter details use supported book classifications across import formats. Explici
 Work-specific source reviews supply classifications and selected premise connections for the reviewed books. Mood impressions remain separate from plot facts. Phrase equivalents cover medical roles, academy and psychiatric settings, relationship wording and role plurals. Specific meanings remain distinct: broad humour does not establish sarcasm, and an assassin is not automatically a serial killer.
 
 A book-specific source statement excluding a classification can support that exclusion in either search route. Missing tags still do not prove absence, and reader corrections take precedence. The [reading discovery review](qa/reading-discovery-review.json) records controlled test coverage and limits; the public test fixture contains book identities and expected requests, not uploaded books or private passages.
+
+
+Passage notes retain their selected quotation, page or EPUB location while the editor is open, including across rotation and viewport changes. Page notes remain separate, and cancellation discards the unsaved draft. The [mobile reader checks](qa/mobile-reader-review.json) distinguish browser verification from physical Android testing.
