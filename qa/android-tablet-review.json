@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "device": "Samsung SM-X820, Android Chrome 159",
+  "scope": "Actual connected tablet; synthetic PDF/EPUB on a separate localhost origin. Production library untouched.",
+  "fixed": "Coarse-pointer annotation controls sit above Chrome's bottom contextual-search strip, allowing access to the native colour picker.",
+  "passed": [
+    "Touch-dispatched forward/backward PDF page drag holds the current page until release",
+    "Cancelled touch drag retains the current page",
+    "Native fullscreen activates and a touch reveals controls",
+    "ADB native long press selects the exact PDF word",
+    "Android native colour dialog opens; native Rose selection saves a rose highlight",
+    "PDF passage note marker opens its sticky note without a paper-colour control",
+    "PDF rose highlight and note persist after reopening",
+    "ADB native long press selects an EPUB word",
+    "EPUB selected quotation and CFI persist after reopening; marker opens the saved sticky note",
+    "Desktop native mouse selection/colour/notes and three page-turn round trips still pass",
+    "No JavaScript errors during the tablet checks"
+  ],
+  "limits": [
+    "Automated gestures on actual hardware do not establish subjective page-turn realism.",
+    "Manual Android selection-handle adjustment across multiple lines and physical rotation were not verified in this run.",
+    "These fixtures do not establish selection accuracy for every PDF font, scan or layout."
+  ]
+}

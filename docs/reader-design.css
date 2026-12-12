@@ -96,6 +96,8 @@ body.reader-focus #reader-view #reading-stage:has(.book-pages) {display:flex;ali
 /* Selection controls overlay rather than reflow the paper while handles move. */
 #selection-tools,body.reader-focus #selection-tools{position:fixed;top:auto;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:70;margin:0;width:max-content;max-width:calc(100vw - 24px);}
 #selection-tools select{pointer-events:auto;touch-action:manipulation;}
+/* Leave room for Android Chrome's bottom contextual-search strip. */
+@media(pointer:coarse){#selection-tools,body.reader-focus #selection-tools{bottom:max(96px,env(safe-area-inset-bottom));}}
 #selection-tools #selection-label{max-width:360px;max-height:2.8em;overflow:hidden;}
 .page-reverse,.page-reverse *{pointer-events:none!important;user-select:none!important;}
 .book-pages.is-turning .textLayer{pointer-events:none;user-select:none;}

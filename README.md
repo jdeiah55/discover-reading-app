@@ -203,3 +203,5 @@ Passage notes retain their selected quotation, page or EPUB location while the e
 
 
 Background cover processing preserves shelf settings and reading statuses saved while the refresh is waiting. The [app-flow review](qa/app-flow-review.json) records the isolated backup, removal, grouping, shelf and completion checks, along with the remaining physical-device verification limits.
+
+Touch annotation controls leave room for Android Chrome's contextual-search strip. The [tablet reader checks](qa/android-tablet-review.json) record actual-device selection, colour, notes, page gestures and fullscreen checks, with remaining manual-testing limits.
