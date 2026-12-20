@@ -1,14 +1,15 @@
 {
-  "scope": "Isolated live Chrome context using all 29 user-authorized local PDFs; originals read only and never published",
+  "scope": "Fresh isolated visitor with no PDF uploads; public demo package explicitly authorized by the user",
   "csvRecords": 30,
-  "privateReadingCopies": 29,
+  "sharedPdfFiles": 29,
   "overlappingTitles": 5,
   "uniqueLibraryEntries": 54,
   "listOnlyTitles": 25,
+  "pdfDownloadsBeforeOpening": 0,
+  "pdfDownloadsDuringOneBookDemo": 1,
   "checks": [
     "ordinary personal library established in isolated test context",
-    "presentation link seeds exactly 30 and preserves source evidence",
-    "29 PDFs and 30 CSV entries merge into 54 unique books with exactly five overlaps",
+    "fresh link mounts 54 entries and 29 ready PDFs with no manual upload or upfront PDF download",
     "ready-only filters use exactly the 29 attached PDFs; result cards are paginated",
     "descriptive medical mystery request finds attached source-supported book",
     "library list retains expandable series groups",
@@ -19,9 +20,13 @@
     "phone layout has no horizontal overflow or JavaScript errors"
   ],
   "errors": [],
+  "regressions": [
+    "Existing full backup/restore 11 groups passed",
+    "Existing app navigation/library/reader isolation 15 groups passed"
+  ],
   "limits": [
-    "No book files or extracted passages are published",
-    "Upload all 29 PDFs on the presentation device; the public link preloads only the 30 CSV records",
-    "Unknown metadata remains unknown; this is not complete classification or native-touch validation"
+    "Shared demo PDFs are public; personal uploads, annotations and progress stay local",
+    "An unopened shared PDF requires a working network connection",
+    "No new native touch or universal classification claim"
   ]
 }

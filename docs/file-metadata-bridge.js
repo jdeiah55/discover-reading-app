@@ -1,4 +1,4 @@
-import {readerFiles,openReaderDatabase,linkedTo} from './reader-links.js?v=app-3';
+import {readerFiles,openReaderDatabase,linkedTo} from './reader-links.js?v=public-demo-1';
 import {extractFileMetadata} from './file-extraction.js?v=metadata-audit-5';
 const versionFor=file=>file.kind==='epub'?3:5;
 let running=false,again=false,statusTimer;function status(value){let node=document.getElementById('file-detail-status');if(!node){const host=document.getElementById('room-library-count');if(!host)return;node=document.createElement('p');node.id='file-detail-status';node.className='small-muted';node.setAttribute('role','status');host.after(node);}clearTimeout(statusTimer);node.textContent=value;if(value==='Book file details checked.')statusTimer=setTimeout(()=>node.textContent='',6000);}
