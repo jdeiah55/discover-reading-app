@@ -205,3 +205,9 @@ Passage notes retain their selected quotation, page or EPUB location while the e
 Background cover processing preserves shelf settings and reading statuses saved while the refresh is waiting. The [app-flow review](qa/app-flow-review.json) records the isolated backup, removal, grouping, shelf and completion checks, along with the remaining physical-device verification limits.
 
 Touch annotation controls leave room for Android Chrome's contextual-search strip. The [tablet reader checks](qa/android-tablet-review.json) record actual-device selection, colour, notes, page gestures and fullscreen checks, with remaining manual-testing limits.
+
+## Choosing your next book
+
+Home offers **What would you like next?** beneath the current reading book. **Keep this feeling** offers recorded moods shared with other eligible books. **Something gentler** offers available labels such as Cozy or Hopeful, and **Try another genre** offers genres outside the current book's recorded genres. Choose a label to see up to three complete matches. The current work stays out of its own follow-up suggestions. Missing current-book moods prompt an explicit choice, and mood labels do not establish content intensity. These choices respect the existing **Ready to read now** setting and recommendation exclusions, and opening a suggestion explains the mood or genre you chose.
+
+Use **Compare** on discovery book cards to select up to three eligible titles, then choose **Compare books**. The comparison shows their fit for the applied craving, recorded story labels, page counts and file availability. Unknown details remain unconfirmed. Changing availability, exclusions or library membership removes ineligible selections. Comparison selections last for the current page visit and do not change reading status, classifications, notes or saved books. On a phone, swipe the comparison table sideways to see the other titles.

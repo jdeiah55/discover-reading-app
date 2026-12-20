@@ -1,0 +1,24 @@
+{
+  "scope": "Isolated fictional library with PDF/EPUB fixtures. No personal browser data or live metadata-provider calls.",
+  "features": ["Current-book follow-up choices on Home", "Comparison of up to three eligible books"],
+  "passed": [
+    "Fresh Home does not infer a current reading mood",
+    "Follow-ups use supported labels, omit the current work and preserve existing eligibility rules",
+    "Ready-only choices exclude list-only labels",
+    "Unknown current-book mood asks for an explicit choice",
+    "Follow-up details explain the chosen mood rather than an earlier discovery request",
+    "Follow-up exploration preserves library, preference and shelf records",
+    "Comparison is bounded to three titles and evaluates the applied request using the existing matcher",
+    "Comparison identifies unavailable files and unrecorded story details",
+    "Availability changes and exclusions prune comparison selections",
+    "Phone comparison scroll stays inside its dialog and the tray leaves bottom navigation accessible",
+    "Existing navigation, personal/demo isolation and shelf-setting checks",
+    "Existing full-backup/restore checks",
+    "117 existing Node checks and three companion-rule checks"
+  ],
+  "limits": [
+    "No physical-device or reader-satisfaction study for these additions",
+    "Gentler mood labels do not establish content intensity",
+    "Comparison selections are temporary and reset on page reload"
+  ]
+}
