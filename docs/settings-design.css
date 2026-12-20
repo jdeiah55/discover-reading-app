@@ -1,10 +1,10 @@
 #screen-settings .room-page-heading{min-height:169px;padding:8px 0 27px;margin-bottom:30px;border-bottom-color:#b79750}
 #screen-settings .room-page-heading h1{font:66px/1.05 var(--serif);margin:0 0 6px}
 #screen-settings .room-page-heading .room-subtitle{font:29px/1.15 var(--serif);margin:0;max-width:65%}
-#screen-settings .room-page-heading:after{background-image:url('settings-header.png');width:49%;height:214px;bottom:-5px;right:0}
+#screen-settings .room-page-heading:after{background-image:url('settings-header.webp');width:49%;height:214px;bottom:-5px;right:0}
 #screen-settings .room-settings-grid{gap:25px}
 .reading-app #screen-settings .room-settings-grid .room-settings-card{padding:28px 25px 24px 36%;min-height:253px;border-radius:14px;border-color:#c3a259;background:var(--room-corners),linear-gradient(110deg,#0e271855,#06170e55);margin:0;position:relative}
-#screen-settings .room-settings-grid .room-settings-card:before{width:29%;left:3%;top:17%;bottom:17%;background-image:url('settings-illustrations.png');background-size:400% 100%;background-repeat:no-repeat;border-right:1px solid #c2a056;display:block}
+#screen-settings .room-settings-grid .room-settings-card:before{width:29%;left:3%;top:17%;bottom:17%;background-image:url('settings-illustrations.webp');background-size:400% 100%;background-repeat:no-repeat;border-right:1px solid #c2a056;display:block}
 #screen-settings .room-settings-grid [data-art=taste]:before{background-position:0% 50%}
 #screen-settings .room-settings-grid [data-art=enrichment]:before{background-position:33.333% 50%}
 #screen-settings .room-settings-grid [data-art=backup]:before{background-position:66.666% 50%}

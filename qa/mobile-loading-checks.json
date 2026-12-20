@@ -1,0 +1,29 @@
+{
+  "scope": "Current reading app; isolated synthetic Chrome contexts, not a measurement on the user phone",
+  "artwork": {
+    "files": 24,
+    "beforeBytes": 57362242,
+    "afterBytes": 6137826,
+    "format": "WebP"
+  },
+  "throttledPhone": {
+    "viewport": "390x844",
+    "downloadBytesPerSecond": 200000,
+    "latencyMs": 80,
+    "cpuSlowdown": 4,
+    "singleRunBeforeHomeMs": 7049,
+    "singleRunAfterHomeMs": 5514,
+    "legacyFlashBefore": true,
+    "legacyFlashAfter": false
+  },
+  "checks": [
+    "All five app destinations open",
+    "18-second module delay: loading screen, retry and automatic recovery; no legacy flash",
+    "12 companion interaction groups passed; zero JavaScript errors",
+    "CSV/PDF/EPUB demo: availability boundary, Curate/comparison, saved passage note, full screen and Home follow-up passed; zero JavaScript errors"
+  ],
+  "limits": [
+    "Timing is one controlled cold-load comparison, not a guarantee for all devices or networks",
+    "PDF annotation check waits for fonts and initial page resize to settle; uses a DOM range, not native touch selection"
+  ]
+}

@@ -52,7 +52,7 @@ body[data-theme=sepia] #reading-stage { background: radial-gradient(ellipse,#f7e
 #reader-view .reading-layout aside {
   width: min(27%,370px); max-height: clamp(460px,calc(100dvh - 204px),950px); min-height: 220px;
   border-color: var(--reader-border); border-radius: 15px;
-  background: var(--reader-corners), url('room-botanical-sidebar.png') right bottom / 145px auto no-repeat, #071e12;
+  background: var(--reader-corners), url('room-botanical-sidebar.webp') right bottom / 145px auto no-repeat, #071e12;
 }
 #notes-panel h2 { font: italic 35px/1 var(--reader-serif); border-bottom: 1px solid var(--reader-border); padding-bottom: 16px; margin: 0 0 15px; }
 #annotations .annotation-item { border: 1px solid var(--reader-border); border-radius: 10px; padding: 10px; margin-top: 10px; font: 19px/1.25 var(--reader-serif); background: #0b2215; }
