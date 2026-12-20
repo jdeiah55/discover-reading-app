@@ -43,3 +43,8 @@ Codex assisted development and testing. Optional Gemini extraction proposes clas
 Uploaded book bytes and reader annotations stay in this browser. Online lookup uses public identity fields and source descriptions, not full uploaded books. Browser storage is not cross-device synchronization. Google Drive synchronization is deferred.
 
 Enrichment can take time or pause at provider limits. Prepare known labels before the demonstration; do not depend on an online batch finishing live. Keep a backup recording of the same workflow, and identify it as a recording if used.
+
+
+## Presentation collection
+
+Open https://jdeiah55.github.io/discover-reading-app/presentation.html . The link preloads 30 CSV titles in isolated presentation storage. Privately upload all 29 selected PDFs in the browser you will present from. Five CSV titles overlap the PDFs: A Faint Cold Fear, Blood of Hercules, Bratva Prince, Bratva Knight and Final Offer. Those attach to existing entries. The other 24 PDFs add library entries; the remaining 25 CSV titles stay list-only. Expected total: 30 + 29 - 5 = 54 unique library entries, 29 ready to read. The public site contains no PDF files. The separate ordinary demonstration library is unchanged.
