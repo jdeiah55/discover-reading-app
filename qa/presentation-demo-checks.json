@@ -1,0 +1,21 @@
+{
+  "scope": "Isolated Chrome context using the five user-authorized local PDFs; originals read only, never published",
+  "collection": 30,
+  "privateReadingCopies": 5,
+  "checks": [
+    "ordinary personal library established in isolated test context",
+    "presentation link seeds exactly 30 and preserves source evidence",
+    "five real PDFs attach without duplicate library entries",
+    "ready-only filters and results use exactly the five attached files",
+    "descriptive medical mystery request finds attached source-supported book",
+    "library list retains expandable series groups",
+    "reload preserves demo edits; personal library remains byte-for-byte unchanged",
+    "ordinary demonstration and reader files remain isolated",
+    "phone layout has no horizontal overflow or JavaScript errors"
+  ],
+  "errors": [],
+  "limits": [
+    "No native touch interaction or user satisfaction claim",
+    "Public link does not contain the five PDFs; upload them on the presentation device"
+  ]
+}
