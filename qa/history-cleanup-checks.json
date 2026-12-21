@@ -1,0 +1,16 @@
+{
+  "reachableHistoryCleaned": true,
+  "retiredPathsRemoved": 58,
+  "retiredContentObjectsReachable": 0,
+  "currentWebsiteTreeUnchanged": true,
+  "privateRecoveryBackupVerified": true,
+  "obsoleteWorkflowRunsDeleted": 2,
+  "obsoleteDeploymentRecordsDeleted": 2,
+  "obsoleteBookArchiveDeleted": true,
+  "forks": 0,
+  "pullRequests": 0,
+  "cachedOldURLsStillAccessible": 29,
+  "platformPurgePending": true,
+  "cleanDeploymentSucceeded": 50717309578,
+  "scope": "Repository and deployment cleanup only. GitHub-side caches and third-party downloads cannot be purged by a branch rewrite."
+}

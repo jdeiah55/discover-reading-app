@@ -39,7 +39,7 @@
   "limits": [
     "Reviewed sample labels are not automatic extraction results.",
     "Unestablished tags remain unknown.",
-    "Historical commercial PDFs require separate Git history cleanup; current deployed paths removed."
+    "Retired files have been removed from reachable Git history and affected deployment records. GitHub-side cached unreachable URLs still require a platform purge; complete historical erasure is not claimed."
   ],
   "collection": "public-domain-v2"
 }
