@@ -1,5 +1,5 @@
 export const libraryStorageKey='discover-personal-library-v1',requestsKey='discover-reader-link-requests-v1';
-export const readerScope=()=>window.DiscoverStorage?.mode||'personal';
+export const readerScope=()=>window.DiscoverStorage?.mode==='presentation'?'presentation-public-domain-v2':window.DiscoverStorage?.mode||'personal';
 export const readerStorage=()=>window.DiscoverStorage||localStorage;
 export function identity(title,author){const normalize=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/[^\p{L}\p{N}\p{M}]+/gu,' ').trim();return normalize(String(title||'').replace(/\s*\([^)]*(?:#\d|book\s*\d)[^)]*\)\s*$/i,''))+'|'+normalize(author);}
 export function libraryEntries(){try{const state=JSON.parse(readerStorage().getItem(libraryStorageKey)||'null');return Array.isArray(state?.entries)?state.entries.filter(entry=>typeof entry.id==='string'&&typeof entry.title==='string'&&typeof entry.author==='string'):[];}catch{return [];}}
@@ -17,7 +17,7 @@ export async function connectStoredFile(key,entry){const db=await openReaderData
 // Shared presentation PDFs are downloaded only when read or explicitly backed up.
 export async function ensureReadingFile(book){
  if(book.file instanceof Blob)return book.file;
- if(book.scope!=='presentation'||readerScope()!=='presentation'||!book.remoteUrl)throw Error('The reading file is missing.');
+ if(book.scope!=='presentation-public-domain-v2'||readerScope()!=='presentation-public-domain-v2'||!book.remoteUrl)throw Error('The reading file is missing.');
  const url=new URL(book.remoteUrl,location.href),root=new URL('presentation-books/',location.href);
  if(url.origin!==location.origin||!url.pathname.startsWith(root.pathname)||!url.pathname.endsWith('.pdf'))throw Error('Invalid presentation reading file.');
  const response=await fetch(url,{signal:AbortSignal.timeout(120000)});if(!response.ok)throw Error('This presentation book could not be downloaded. Check your connection and try again.');
@@ -29,6 +29,6 @@ export async function ensureReadingFile(book){
 
 export function hasReadingFile(book){
  if(book.file instanceof Blob)return true;
- if(book.scope!=='presentation'||readerScope()!=='presentation'||!book.remoteUrl)return false;
+ if(book.scope!=='presentation-public-domain-v2'||readerScope()!=='presentation-public-domain-v2'||!book.remoteUrl)return false;
  try{const url=new URL(book.remoteUrl,location.href),root=new URL('presentation-books/',location.href);return url.origin===location.origin&&url.pathname.startsWith(root.pathname)&&url.pathname.endsWith('.pdf');}catch{return false;}
 }

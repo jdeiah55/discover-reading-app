@@ -1,4 +1,4 @@
-import {readerFiles,openReaderDatabase,linkedTo,libraryEntries,readerStorage,readerScope,libraryStorageKey,identity} from './reader-links.js?v=public-demo-1';
+import {readerFiles,openReaderDatabase,linkedTo,libraryEntries,readerStorage,readerScope,libraryStorageKey,identity} from './reader-links.js?v=public-domain-2';
 const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
 let active=false;
 export async function openBookRemoval({entryId=null,fileKeys=null,onRemoved=()=>{}}={}){

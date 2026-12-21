@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "scope": "Isolated Chrome and synthetic imports. No native physical-device gesture, live provider classification accuracy or user satisfaction guarantee.",
+  "startup": {
+    "delayedCases": 3,
+    "entries": 54,
+    "readyCopies": 29,
+    "repairInterruptedSeed": true,
+    "preserveLaterMembershipEdits": true
+  },
+  "facets": {
+    "categoriesChecked": 6,
+    "matchesExactEligibleLabelUnions": true
+  },
+  "readingFiles": {
+    "publicDomainPDFs": 29,
+    "licenseTextRetained": true,
+    "initialPDFDownloads": 0,
+    "onDemandOpen": true
+  },
+  "workflow": [
+    "descriptive and curated scope",
+    "series groups",
+    "comparison",
+    "actual PDF note and marker",
+    "full screen",
+    "Home different-genre follow-up",
+    "reload",
+    "personal storage unchanged",
+    "ordinary demo isolated",
+    "390px no overflow"
+  ],
+  "regression": {
+    "nodePass": 131,
+    "navigationGroups": 15,
+    "backupGroups": 11,
+    "publicBackupPDFDigests": 29
+  },
+  "limits": [
+    "Reviewed sample labels are not automatic extraction results.",
+    "Unestablished tags remain unknown.",
+    "Historical commercial PDFs require separate Git history cleanup; current deployed paths removed."
+  ],
+  "collection": "public-domain-v2"
+}

@@ -1,4 +1,4 @@
-import {hasReadingFile,readerFiles, linkedTo, readerStorage} from './reader-links.js?v=public-demo-1';
+import {hasReadingFile,readerFiles, linkedTo, readerStorage} from './reader-links.js?v=public-domain-2';
 const storage=readerStorage();
 async function start(){
   for(let i=0;i<300&&!document.querySelector('#screen-discover .room-page-heading');i++)await new Promise(r=>setTimeout(r,50));

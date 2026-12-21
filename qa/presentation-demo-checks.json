@@ -1,32 +1,45 @@
 {
-  "scope": "Fresh isolated visitor with no PDF uploads; public demo package explicitly authorized by the user",
-  "csvRecords": 30,
-  "sharedPdfFiles": 29,
-  "overlappingTitles": 5,
-  "uniqueLibraryEntries": 54,
-  "listOnlyTitles": 25,
-  "pdfDownloadsBeforeOpening": 0,
-  "pdfDownloadsDuringOneBookDemo": 1,
-  "checks": [
-    "ordinary personal library established in isolated test context",
-    "fresh link mounts 54 entries and 29 ready PDFs with no manual upload or upfront PDF download",
-    "ready-only filters use exactly the 29 attached PDFs; result cards are paginated",
-    "descriptive medical mystery request finds attached source-supported book",
-    "library list retains expandable series groups",
-    "exact scope-toggle and comparison presentation sequence",
-    "actual PDF note, full screen, real return link and Fantasy follow-up narration",
-    "reload preserves demo edits; personal library remains byte-for-byte unchanged",
-    "ordinary demonstration and reader files remain isolated",
-    "phone layout has no horizontal overflow or JavaScript errors"
+  "passed": true,
+  "scope": "Isolated Chrome and synthetic imports. No native physical-device gesture, live provider classification accuracy or user satisfaction guarantee.",
+  "startup": {
+    "delayedCases": 3,
+    "entries": 54,
+    "readyCopies": 29,
+    "repairInterruptedSeed": true,
+    "preserveLaterMembershipEdits": true
+  },
+  "facets": {
+    "categoriesChecked": 6,
+    "matchesExactEligibleLabelUnions": true
+  },
+  "readingFiles": {
+    "publicDomainPDFs": 29,
+    "licenseTextRetained": true,
+    "initialPDFDownloads": 0,
+    "onDemandOpen": true
+  },
+  "workflow": [
+    "descriptive and curated scope",
+    "series groups",
+    "comparison",
+    "actual PDF note and marker",
+    "full screen",
+    "Home different-genre follow-up",
+    "reload",
+    "personal storage unchanged",
+    "ordinary demo isolated",
+    "390px no overflow"
   ],
-  "errors": [],
-  "regressions": [
-    "Existing full backup/restore 11 groups passed",
-    "Existing app navigation/library/reader isolation 15 groups passed"
-  ],
+  "regression": {
+    "nodePass": 131,
+    "navigationGroups": 15,
+    "backupGroups": 11,
+    "publicBackupPDFDigests": 29
+  },
   "limits": [
-    "Shared demo PDFs are public; personal uploads, annotations and progress stay local",
-    "An unopened shared PDF requires a working network connection",
-    "No new native touch or universal classification claim"
-  ]
+    "Reviewed sample labels are not automatic extraction results.",
+    "Unestablished tags remain unknown.",
+    "Historical commercial PDFs require separate Git history cleanup; current deployed paths removed."
+  ],
+  "collection": "public-domain-v2"
 }

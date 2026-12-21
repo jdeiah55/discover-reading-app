@@ -1,50 +1,31 @@
-# Discover walkthrough
+# Discover — live demo walkthrough
 
-## Choose a starting point
+Open https://jdeiah55.github.io/discover-reading-app/presentation.html?v=final-public-domain-v2
 
-- [Personal reading room](https://jdeiah55.github.io/discover-reading-app/): a new browser starts empty; existing additions are remembered.
-- [Sample collection](https://jdeiah55.github.io/discover-reading-app/?demo=1): explore the supplied list without an import. Personal and demonstration collections are separate.
+## Before class
 
-The sample list does not include downloadable book files. Reading and **Ready to read now** require PDF/EPUB files added in the same browser and mode. An attached copy indicates availability, not completion.
+Use this updated link, not a previously downloaded website copy. No manual book upload is needed. Confirm Library has 54 entries and Ready to read now has 29 reading copies. Five of the 30 CSV titles overlap the PDFs: The Adventures of Sherlock Holmes, Pride and Prejudice, The Secret Garden, The Time Machine and Treasure Island. The other 25 CSV titles are list-only.
 
-## Discovery without preparing files
+The 29 PDFs are public-domain English works, newly typeset with full source text, attribution and the original license. They are different books from the private PDFs originally supplied. Personal mode and the frozen midterm stay separate. Old presentation notes have not been erased; this replacement collection uses a new browser scope.
 
-1. In the sample collection, open **Find a book → Curate my read**. Turn **Ready to read now** off and clear previous filters.
-2. Choose Mood **Whimsical**, Atmosphere **Circus**, Genre **Fantasy**, Trope **Magical competition**, and Author **Erin Morgenstern**. Leave other fields unrestricted. Inspect **The Night Circus** and its matching explanation.
-3. Try a separate descriptive request and inspect supported versus unresolved conditions. Unknown details do not prove absence; partial alternatives are not complete matches.
-4. Explore the Library's list and bookshelf views. Known series groups can show source-listed missing members; viewing them does not add books or files.
+Open The Adventures of Sherlock Holmes once before class, go to page 20 and return to Library. This caches that reading file on the presentation device. Keep an internet connection for the first opening of other books. Test the projector and rehearse text selection on the actual device. Avoid spending time demonstrating optional shelf decorations or repeated page curls.
 
-## Connected discovery and reading
+## Live sequence — about 4 minutes 20 seconds
 
-1. Prefer a separate demonstration browser profile. Back up an existing collection before changing its setup.
-2. Use **Add books** to upload your own PDF/EPUB files or import a CSV/TSV/TXT list. Use files you are permitted to demonstrate. Files with useful identities join the same discovery collection; ambiguous identities may need correction.
-3. Let metadata processing settle, then inspect a chosen book's actual labels in **Book options**. Sparse embedded metadata does not supply every story attribute. Scanned PDFs do not receive OCR.
-4. With **Ready to read now** on, use a request supported by an attached book's labels. For a prepared attached copy of **A Faint Cold Fear**, the reviewed example is `mysterious, physician`; the structured equivalent is Mood **Mysterious** and Character dynamic **Doctor**.
-5. Inspect the matching explanation, then open the attached result in the reader.
-6. Show an appearance setting, one short highlight, a note marker and its sticky note. PDF Book mode supports one-page edge dragging; EPUB uses reflowable pagination. Enter full screen and tap the reading surface to reveal controls.
+1. Show Library. Explain 30 CSV + 29 PDF - 5 overlapping titles = 54 unique entries. In List view, expand Anne of Green Gables to show two volumes together. Uploading a book does not mean it has been read.
+2. Open Find a book. Enable Ready to read now, select Describe the feeling and enter “mysterious, detective”. Show a Sherlock Holmes result and its evidence/explanation. Several supported Holmes titles may appear.
+3. Select Curate my read. Turn Ready OFF, Clear filters and search: the summary shows 54 stories. Turn Ready ON, Clear filters and search: 29 stories. Scopes remember independent filter drafts; clear after each switch. Show that the options reflect available reading copies.
+4. Type Arthur Conan Doyle in Author and search. Compare The Adventures of Sherlock Holmes. Change Author to Jane Austen, search and compare Pride and Prejudice. Clear filters, choose Mysterious and Detective, search and open Compare books. Explain supported versus not established. Close the comparison and clear its selections.
+5. Open The Adventures of Sherlock Holmes with Read PDF. Go to page 20 or a body-text page. Select a short passage, add a short note, save and click its marker. Show full screen, then exit. If a touch selection is awkward, use a page note and explain that native selection remains a device-dependent limitation. Do not claim a failed interaction succeeded.
+6. Use Back to Library, then Home. Under Try another genre select Fantasy and Find my next read. A Christmas Carol or Alice's Adventures in Wonderland is eligible. The current book is excluded; Ready still applies.
+7. Return to slide 6.
 
-## Demonstrate availability explicitly
+## What to explain accurately
 
-For a controlled demonstration, import a clearly fictional list-only record with a mood absent from the attached books:
+The demo's genre and mood labels are reviewed editorial classifications linked to the source texts. They are not proof that every PDF automatically yields story metadata. Mood is subjective; absent tags stay unknown. PDF page counts refer to these typeset editions. The catalog APIs provide records/descriptions; optional AI proposes labels, and source checks control acceptance. Online enrichment is initially paused in the shared demo.
 
-```csv
-Title,Author,Moods
-Demo List-Only Book,Demonstration Fixture,Cozy
-```
+Private uploads and notes stay local to the visitor's browser. Public samples are intentionally hosted for anyone opening the link. Save a full backup to transfer your personal files and annotations. Google Drive sync is deferred.
 
-Do not attach a file to this entry. When Ready to read now is off, the record and its Cozy label can participate. When the switch is on, this record is excluded from results and does not supply filter choices. Other attached books could still supply Cozy, so verify the prepared collection before claiming that option must disappear. Full-library and ready-only filter drafts are separate; clear or check previous selections when switching scopes.
+## If the network fails
 
-Removing a file does not mean finishing a book, and excluding a recommendation does not delete its library entry. Do not demonstrate destructive removal on an unbacked-up personal collection.
-
-## Explain AI and data honestly
-
-Codex assisted development and testing. Optional Gemini extraction proposes classifications from source descriptions returned through the metadata workflow, which also uses Google Books and Open Library. The browser screens suggestions; the recommendation matcher uses explicit rules and weighted preferences. Scores are not probabilities of enjoyment.
-
-Uploaded book bytes and reader annotations stay in this browser. Online lookup uses public identity fields and source descriptions, not full uploaded books. Browser storage is not cross-device synchronization. Google Drive synchronization is deferred.
-
-Enrichment can take time or pause at provider limits. Prepare known labels before the demonstration; do not depend on an online batch finishing live. Keep a backup recording of the same workflow, and identify it as a recording if used.
-
-
-## Shared presentation collection
-
-Open https://jdeiah55.github.io/discover-reading-app/presentation.html . No CSV import or PDF upload is required. The link automatically provides 30 CSV records and 29 publicly hosted PDFs, with five overlapping titles, giving 54 unique library entries and 29 ready-to-read copies. PDFs download only when opened. Visitor notes and progress remain browser-local, and personal-mode uploads are not published. The ordinary demo and personal library remain isolated.
+Use the already opened cached PDF if available. If the app cannot open, continue with the slide diagram and describe the intended sequence honestly. The slide PDF and script are usable offline; a backup recording is not included. Rehearsal and a working connection remain necessary.

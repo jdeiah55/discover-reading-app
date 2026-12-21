@@ -1,7 +1,7 @@
 import {selectedRects,quoteRects,paintSelection,clearSelectionPreview} from './pdf-selection.js?v=selection-1';
 import {openBookRemoval} from './book-removal.js?v=removal-1';
-import {extractFileMetadata,pdfPackageDetails} from './file-extraction.js?v=metadata-audit-5';
-import {ensureReadingFile,identity,libraryEntries,linkedTo,matchingEntries,requestedAttachment,queueConnection,discoverUrl,roomUrl,connectStoredFile} from './reader-links.js?v=public-demo-1';
+import {extractFileMetadata,pdfPackageDetails} from './file-extraction.js?v=metadata-audit-6';
+import {ensureReadingFile,readerScope,identity,libraryEntries,linkedTo,matchingEntries,requestedAttachment,queueConnection,discoverUrl,roomUrl,connectStoredFile} from './reader-links.js?v=public-domain-2';
 import {imageThumbnail,pdfThumbnail,epubThumbnail,coverDescription} from './reader-covers.js?v=covers-1';
 if(window.DiscoverDemoFilesReady)await window.DiscoverDemoFilesReady;
 let pdfjs;
@@ -10,7 +10,7 @@ const scripts=new Map();
 function loadScript(path){if(!scripts.has(path))scripts.set(path,new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=path;script.onload=resolve;script.onerror=()=>{scripts.delete(path);reject(Error('A reading component could not load. Refresh and try again.'));};document.head.append(script);}));return scripts.get(path);}
 async function ensureEpub(){if(!window.JSZip)await loadScript('./vendor/jszip/jszip.min.js');if(!window.ePub)await loadScript('./vendor/epubjs/epub.min.js');}
 function deadline(promise,label,ms=30000){let timer;return Promise.race([promise,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error(label+' took too long. Try again with this file on its own.')),ms))]).finally(()=>clearTimeout(timer));}
-const $=id=>document.getElementById(id),scope=window.DiscoverStorage?.mode||'personal',MAX_FILE=50*1024*1024;
+const $=id=>document.getElementById(id),scope=readerScope(),MAX_FILE=50*1024*1024;
 const pdfOptions={isEvalSupported:false,enableXfa:false,cMapUrl:new URL('./vendor/pdfjs-dist/cmaps/',import.meta.url).href,cMapPacked:true,standardFontDataUrl:new URL('./vendor/pdfjs-dist/standard_fonts/',import.meta.url).href,wasmUrl:new URL('./vendor/pdfjs-dist/wasm/',import.meta.url).href};
 const state={book:null,pdf:null,epub:null,rendition:null,page:1,mode:'scroll',zoom:1,flip:null,observer:null,pages:new Map(),generation:0,selection:null,busy:false,renderQueue:Promise.resolve(),rebuilding:false};
 let db,saveTimer,resizeTimer,noteDraft=null;

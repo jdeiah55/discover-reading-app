@@ -15,7 +15,7 @@ Personal and demonstration modes have separate libraries, preferences, feedback,
 
 ## Presentation demo
 
-[Open the presentation collection](https://jdeiah55.github.io/discover-reading-app/presentation.html). It automatically provides 30 CSV records and 29 shared PDFs with five overlaps: 54 unique library entries, including 29 ready-to-read copies. No uploads are needed. The shared demo PDFs are publicly accessible and download only when opened; personal-mode uploads and each visitor’s notes and progress remain local to that browser.
+[Open the presentation collection](https://jdeiah55.github.io/discover-reading-app/presentation.html?v=final-public-domain-v2). It provides 30 CSV records and 29 public-domain English reading editions with five overlaps: 54 unique library entries, including 29 ready-to-read copies. No uploads are needed. The full source text, attribution and original Gutenberg license are retained in each PDF. See [sources and rights](docs/presentation-books/SOURCES-AND-RIGHTS.json). Sample mood/genre labels are reviewed editorial interpretations of the cited texts, not a benchmark of automatic extraction. Unestablished labels remain unknown. PDFs download only when opened. Personal-mode uploads and each visitor's notes stay local. This replacement uses a new presentation storage scope; prior browser data is not erased.
 
 ## Your reading space
 
